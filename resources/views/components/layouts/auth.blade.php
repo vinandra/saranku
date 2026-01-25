@@ -36,6 +36,7 @@
 <body
     {{ $attributes->class('min-h-screen antialiased bg-zinc-950 text-white flex items-start sm:items-center justify-center overflow-y-auto') }}>
     {{ $slot }}
+    {!! app('flasher')->render() !!}
 </body>
 
 </html>

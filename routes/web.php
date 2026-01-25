@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\User\SaranController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,3 +22,14 @@ Route::middleware(['auth', 'role:admin'])
             return view('pages.admin.dashboard');
         })->name('dashboard');
     });
+
+Route::middleware(['auth', 'role:mahasiswa'])
+    ->prefix('mahasiswa')
+    ->as('mahasiswa.')
+    ->group(function () {
+        Route::get('/dashboard', function() {
+            return view('pages.user.dashboard');
+        })->name('dashboard');
+        Route::resource('saran', SaranController::class);
+    });
+

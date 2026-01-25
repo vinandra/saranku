@@ -26,7 +26,8 @@
                     {{ $errors->first() }}
                 </div>
             @endif
-            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4" @submit="submit($event)">
+            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4"
+                @submit="submit($event)">
                 @csrf
                 <!-- Email Input -->
                 <div>

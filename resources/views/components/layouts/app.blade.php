@@ -21,11 +21,7 @@
 
                 <main class="px-4 pb-10 pt-6 md:px-8">
                     <!-- Hero cards -->
-                    <section class="gap-4">
-                        <div class="rounded-2xl bg-white p-5 shadow-sm h-screen">
-                            {{ $slot }}
-                        </div>
-                    </section>
+                    {{ $slot }}
                     {{-- <div>
                         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                             <div class="rounded-2xl bg-white p-5 shadow-sm">

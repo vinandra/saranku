@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'ml' => [
+    'base_url' => env('ML_API_URL', 'http://api:5001'),
+    ],
 ];

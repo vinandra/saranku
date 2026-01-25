@@ -22,8 +22,9 @@
 
         <!-- Form Section -->
         <div class="bg-black/50 sm:rounded-lg" x-data="signupForm()">
-            <form class="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2" @submit.prevent="submit">
-
+            <form action="{{ route('register.perform') }}" method="POST"
+                class="mt-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2" @submit="submit($event)">
+                @csrf
                 <!-- Nama Lengkap (Full Width) -->
                 <div class="sm:col-span-2">
                     <label for="nama" class="block text-sm font-medium leading-6 text-white mb-2">Nama
@@ -33,6 +34,9 @@
                             placeholder="Rahendra Maheshwari" x-model="formData.nama"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 px-3 text-white shadow-sm placeholder:text-zinc-600 focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
                     </div>
+                    @error('nama')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- NIM (Full Width) -->
@@ -43,6 +47,9 @@
                             x-model="formData.nim"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 px-3 text-white shadow-sm placeholder:text-zinc-600 focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
                     </div>
+                    @error('nim')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Email (Full Width) -->
@@ -57,6 +64,9 @@
                             class="block w-full rounded-md border bg-transparent py-2.5 px-3 text-white shadow-sm placeholder:text-zinc-600 focus:ring-1 sm:text-sm sm:leading-6 transition-colors outline-none">
                     </div>
                     <p x-show="showEmailError" x-cloak class="mt-1 text-xs text-red-500" x-text="emailErrorMessage"></p>
+                    @error('email')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Password -->
@@ -72,19 +82,23 @@
                             <i :data-lucide="showPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
                         </button>
                     </div>
+                    @error('password')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Confirm Password -->
                 <div class="sm:col-span-1">
-                    <label for="confirm-password" class="block text-sm font-medium leading-6 text-white mb-2">Confirm
+                    <label for="password_confirmation"
+                        class="block text-sm font-medium leading-6 text-white mb-2">Confirm
                         Password</label>
                     <div class="relative">
-                        <input id="confirm-password" name="confirm-password"
+                        <input id="password_confirmation" name="password_confirmation"
                             :type="showConfirmPassword ? 'text' : 'password'" placeholder="........"
-                            x-model="formData.confirmPassword"
+                            x-model="formData.password_confirmation"
                             :class="{
                                 'border-red-500 focus:border-red-500 focus:ring-red-500': !passwordsMatch && formData
-                                    .confirmPassword
+                                    .password_confirmation
                             }"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm placeholder:text-zinc-600 focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
                         <button type="button" @click="showConfirmPassword = !showConfirmPassword"
@@ -93,41 +107,53 @@
                             <i :data-lucide="showConfirmPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
                         </button>
                     </div>
-                    <p x-show="!passwordsMatch && formData.confirmPassword" x-cloak class="mt-1 text-xs text-red-500">
+                    <p x-show="!passwordsMatch && formData.password_confirmation" x-cloak
+                        class="mt-1 text-xs text-red-500">
                         Passwords do not match</p>
+                    @error('password_confirmation')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Jenis Kelamin -->
                 <div class="sm:col-span-1">
-                    <label for="gender" class="block text-sm font-medium leading-6 text-white mb-2">Jenis
+                    <label for="jenis_kelamin" class="block text-sm font-medium leading-6 text-white mb-2">Jenis
                         Kelamin</label>
                     <div class="relative">
-                        <select id="gender" name="gender" x-model="formData.gender"
+                        <select id="jenis_kelamin" name="jenis_kelamin" x-model="formData.jenis_kelamin"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
-                            <option value="" disabled selected class="bg-zinc-900 text-zinc-500">Pilih jenis
+                            <option value="" disabled @selected(old('jenis_kelamin') == null)
+                                class="bg-zinc-900 text-zinc-500">Pilih jenis
                                 kelamin</option>
-                            <option value="L" class="bg-zinc-900">Laki-laki</option>
-                            <option value="P" class="bg-zinc-900">Perempuan</option>
+                            <option value="L" @selected(old('jenis_kelamin') == 'L') class="bg-zinc-900">Laki Laki</option>
+                            <option value="P" @selected(old('jenis_kelamin') == 'P') class="bg-zinc-900">Perempuan</option>
                         </select>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500">
                             <i data-lucide="chevron-down" class="h-4 w-4"></i>
                         </div>
                     </div>
+                    @error('jenis_kelamin')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Date of Birth -->
                 <div class="sm:col-span-1">
-                    <label for="dob" class="block text-sm font-medium leading-6 text-white mb-2">Date of
+                    <label for="tanggal_lahir" class="block text-sm font-medium leading-6 text-white mb-2">Date of
                         Birth</label>
                     <div class="relative">
-                        <input id="dob" name="dob" type="date" x-model="formData.dob"
+                        <input id="tanggal_lahir" name="tanggal_lahir" type="date"
+                            x-model="formData.tanggal_lahir"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 px-3 text-white shadow-sm placeholder:text-zinc-600 focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:w-full">
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500">
                             <i data-lucide="calendar" class="h-4 w-4"></i>
                         </div>
                     </div>
+                    @error('tanggal_lahir')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Fakultas -->
@@ -136,17 +162,22 @@
                     <div class="relative">
                         <select id="fakultas" name="fakultas" x-model="formData.fakultas"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
-                            <option value="" disabled selected class="bg-zinc-900 text-zinc-500">Pilih fakultas
+                            <option value="" disabled @selected(old('fakultas') == null)
+                                class="bg-zinc-900 text-zinc-500">Pilih fakultas
                             </option>
-                            <option value="ilkom" class="bg-zinc-900">Ilmu Komputer</option>
-                            <option value="ekonomi" class="bg-zinc-900">Ekonomi & Bisnis</option>
-                            <option value="teknik" class="bg-zinc-900">Teknik</option>
+                            @foreach ([(object) ['label' => 'Falkultas Ilmu Komputer', 'value' => 'FIK'], (object) ['label' => 'Falkultas Ekonomi & Budaya', 'value' => 'FEB'], (object) ['label' => 'Falkultas Kesehatan', 'value' => 'FKes'], (object) ['label' => 'Falkultas Teknologi', 'value' => 'FT'], (object) ['label' => 'Falkultas Kedokteran', 'value' => 'FK']] as $item)
+                                <option value="{{ $item->value }}" @selected(old('fakultas') == $item->value) class="bg-zinc-900">
+                                    {{ $item->label }}</option>
+                            @endforeach
                         </select>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500">
                             <i data-lucide="chevron-down" class="h-4 w-4"></i>
                         </div>
                     </div>
+                    @error('fakultas')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Prodi -->
@@ -155,36 +186,103 @@
                     <div class="relative">
                         <select id="prodi" name="prodi" x-model="formData.prodi"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
-                            <option value="" disabled selected class="bg-zinc-900 text-zinc-500">Pilih program
+                            <option value="" disabled @selected(old('prodi') == null)
+                                class="bg-zinc-900 text-zinc-500">Pilih program
                                 studi</option>
-                            <option value="ti" class="bg-zinc-900">Teknik Informatika</option>
-                            <option value="si" class="bg-zinc-900">Sistem Informasi</option>
-                            <option value="dkv" class="bg-zinc-900">Desain Komunikasi Visual</option>
+                            @foreach ([
+        (object)
+[
+            'label' => 'Teknik Informatika',
+            'value' => 'Teknik Informatika',
+        ],
+        (object) [
+            'label' => 'Sistem Informasi',
+            'value' => 'Sistem Informasi',
+        ],
+        (object) [
+            'label' => 'Desain Komunikasi Visual',
+            'value' => 'Desain Komunikasi Visual',
+        ],
+        (object) [
+            'label' => 'Kesehatan Masyarakat',
+            'value' => 'Kesehatan Masyarakat',
+        ],
+        (object) [
+            'label' => 'Teknik Biomedis',
+            'value' => 'Teknik Biomedis',
+        ],
+        (object) [
+            'label' => 'Akutansi',
+            'value' => 'Akutansi',
+        ],
+        (object) [
+            'label' => 'Managen',
+            'value' => 'Managen',
+        ],
+        (object) [
+            'label' => 'Sastra Inggris',
+            'value' => 'Sastra Inggris',
+        ],
+        (object) [
+            'label' => 'Teknik Elektro',
+            'value' => 'Teknik Elektro',
+        ],
+    ] as $item)
+                                <option value="{{ $item->value }}" @selected(old('prodi') == $item->value) class="bg-zinc-900">
+                                    {{ $item->label }}</option>
+                            @endforeach
                         </select>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500">
                             <i data-lucide="chevron-down" class="h-4 w-4"></i>
                         </div>
                     </div>
+                    @error('prodi')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Status (Full Width) -->
                 <div class="sm:col-span-2">
-                    <label for="status" class="block text-sm font-medium leading-6 text-white mb-2">Status</label>
+                    <label for="status_mahasiswa"
+                        class="block text-sm font-medium leading-6 text-white mb-2">Status</label>
                     <div class="relative">
-                        <select id="status" name="status" x-model="formData.status"
+                        <select id="status_mahasiswa" name="status_mahasiswa" x-model="formData.status_mahasiswa"
                             class="block w-full rounded-md border border-zinc-800 bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm focus:border-white focus:ring-1 focus:ring-white sm:text-sm sm:leading-6 transition-colors outline-none">
-                            <option value="" disabled selected class="bg-zinc-900 text-zinc-500">Pilih status
+                            <option value="" disabled @selected(old('status_mahasiswa') == null)
+                                class="bg-zinc-900 text-zinc-500">Pilih status
                             </option>
-                            <option value="mahasiswa" class="bg-zinc-900">Mahasiswa</option>
-                            <option value="dosen" class="bg-zinc-900">Dosen</option>
-                            <option value="alumni" class="bg-zinc-900">Alumni</option>
+                            @foreach ([
+        (object)
+[
+            'label' => 'Aktif',
+            'value' => 'aktif',
+        ],
+        (object) [
+            'label' => 'Cuti',
+            'value' => 'cuti',
+        ],
+        (object) [
+            'label' => 'Lulus',
+            'value' => 'lulus',
+        ],
+        (object) [
+            'label' => 'Drop Out',
+            'value' => 'dropout',
+        ],
+    ] as $item)
+                                <option value="{{ $item->value }}" @selected(old('status_mahasiswa') == $item->value) class="bg-zinc-900">
+                                    {{ $item->label }}</option>
+                            @endforeach
                         </select>
                         <div
                             class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500">
                             <i data-lucide="chevron-down" class="h-4 w-4"></i>
                         </div>
                     </div>
+                    @error('status_mahasiswa')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Submit Button -->
@@ -223,16 +321,16 @@
         function signupForm() {
             return {
                 formData: {
-                    nama: '',
-                    nim: '',
-                    email: '',
+                    nama: @json(old('nama', '')),
+                    nim: @json(old('nim', '')),
+                    email: @json(old('email', '')),
                     password: '',
-                    confirmPassword: '',
-                    gender: '',
-                    dob: '',
-                    fakultas: '',
-                    prodi: '',
-                    status: ''
+                    password_confirmation: '',
+                    jenis_kelamin: @json(old('jenis_kelamin', '')),
+                    tanggal_lahir: @json(old('tanggal_lahir', '')),
+                    fakultas: @json(old('fakultas', '')),
+                    prodi: @json(old('prodi', '')),
+                    status_mahasiswa: @json(old('status_mahasiswa', ''))
                 },
                 touched: {
                     email: false
@@ -242,8 +340,8 @@
                 isLoading: false,
 
                 get passwordsMatch() {
-                    if (this.formData.confirmPassword === '') return true; // Don't show error if empty
-                    return this.formData.password === this.formData.confirmPassword;
+                    if (this.formData.password_confirmation === '') return true; // Don't show error if empty
+                    return this.formData.password === this.formData.password_confirmation;
                 },
 
                 get showEmailError() {
@@ -262,27 +360,20 @@
                     return re.test(email);
                 },
 
-                submit() {
+                submit(event) {
                     this.touched.email = true;
 
                     if (this.showEmailError) {
+                        event.preventDefault();
                         return;
                     }
 
                     if (!this.passwordsMatch) {
-                        alert("Passwords do not match!");
+                        event.preventDefault();
                         return;
                     }
 
                     this.isLoading = true;
-
-                    console.log('Form Submitted', this.formData);
-
-                    // Simulate API Call
-                    setTimeout(() => {
-                        this.isLoading = false;
-                        alert('Account created successfully!');
-                    }, 1500);
                 }
             }
         }

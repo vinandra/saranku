@@ -1,0 +1,287 @@
+<x-layouts.app title="Saran">
+    <div class="space-y-6 pb-36">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2 text-sm text-slate-500">
+                <span>Dashboard</span>
+                <span>›</span>
+                <span>Saran</span>
+            </div>
+            <h1 class="text-2xl font-semibold text-slate-900">Saran</h1>
+            <p class="text-sm text-slate-500">Daftar saran yang telah Anda kirimkan</p>
+        </div>
+
+        <div class="space-y-4">
+            @forelse ($saran as $item)
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="space-y-2">
+                            <p class="text-sm font-medium text-slate-900">
+                                {{ $item->content }}
+                            </p>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                                <span>Status: {{ $item->status }}</span>
+                                <span>·</span>
+                                <span>Label: {{ $item->label ?? '-' }}</span>
+                                <span>·</span>
+                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                <span>·</span>
+                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2" x-data="{
+                            open: false,
+                            content: @js($item->content),
+                            photoUrl: @js($item->photo_proof ? asset('storage/' . $item->photo_proof) : null),
+                            newPhotoUrl: null,
+                            fileName: '',
+                            isReading: false,
+                            openModal() {
+                                this.open = true;
+                                this.newPhotoUrl = null;
+                                this.fileName = '';
+                            },
+                            closeModal() {
+                                this.open = false;
+                                this.newPhotoUrl = null;
+                                this.fileName = '';
+                                const input = document.getElementById('edit-photo-{{ $item->id }}');
+                                if (input) {
+                                    input.value = '';
+                                }
+                            },
+                            preview(event) {
+                                const file = event.target.files?.[0];
+                                if (!file) {
+                                    this.newPhotoUrl = null;
+                                    this.fileName = '';
+                                    return;
+                                }
+                                this.fileName = file.name;
+                                this.isReading = true;
+                                const reader = new FileReader();
+                                reader.onload = () => {
+                                    this.newPhotoUrl = reader.result;
+                                    this.isReading = false;
+                                };
+                                reader.onerror = () => {
+                                    this.isReading = false;
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                        }">
+                            <a href="{{ route(auth()->user()->role . '.saran.show', $item->id) }}"
+                                class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
+                                <i data-lucide="eye" class="h-4 w-4"></i>
+                            </a>
+                            <button type="button" @click="openModal()"
+                                class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
+                                <i data-lucide="pencil" class="h-4 w-4"></i>
+                            </button>
+                            <form method="POST"
+                                action="{{ route(auth()->user()->role . '.saran.destroy', $item->id) }}"
+                                onsubmit="return confirm('Hapus saran ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-50">
+                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                </button>
+                            </form>
+
+                            <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
+                                <div class="absolute inset-0 bg-slate-900/40" @click="closeModal()"></div>
+                                <div class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
+                                    <div class="flex items-center justify-between">
+                                        <h2 class="text-lg font-semibold text-slate-900">Edit Saran</h2>
+                                        <button type="button" @click="closeModal()"
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100">
+                                            <i data-lucide="x" class="h-4 w-4"></i>
+                                        </button>
+                                    </div>
+
+                                    <form method="POST"
+                                        action="{{ route(auth()->user()->role . '.saran.update', $item->id) }}"
+                                        class="mt-4 space-y-4" enctype="multipart/form-data">
+                                        @csrf
+                                        @method('PUT')
+                                        <div>
+                                            <label for="edit-saran-{{ $item->id }}"
+                                                class="text-sm font-medium text-slate-700">Isi saran</label>
+                                            <textarea id="edit-saran-{{ $item->id }}" name="saran" rows="4" x-model="content"
+                                                class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                                                required></textarea>
+                                        </div>
+
+                                        <div class="space-y-2">
+                                            <p class="text-sm font-medium text-slate-700">Bukti foto</p>
+                                            <div class="flex flex-wrap items-center gap-3">
+                                                <label for="edit-photo-{{ $item->id }}"
+                                                    class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+                                                    <i data-lucide="image-plus" class="h-5 w-5"></i>
+                                                </label>
+                                                <input id="edit-photo-{{ $item->id }}" name="photo"
+                                                    type="file" accept="image/*" class="hidden"
+                                                    @change="preview($event)">
+                                                <div class="text-xs text-slate-500">
+                                                    <p class="font-medium text-slate-600">Ganti foto</p>
+                                                    <p x-show="fileName" x-text="fileName"></p>
+                                                </div>
+                                            </div>
+
+                                            <div x-show="photoUrl || newPhotoUrl" x-cloak>
+                                                <div
+                                                    class="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                                                    <div
+                                                        class="relative h-20 w-20 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                                                        <div x-show="isReading"
+                                                            class="absolute inset-0 flex items-center justify-center bg-white/80">
+                                                            <svg class="h-5 w-5 animate-spin text-slate-400"
+                                                                xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                                viewBox="0 0 24 24">
+                                                                <circle class="opacity-25" cx="12" cy="12"
+                                                                    r="10" stroke="currentColor" stroke-width="4">
+                                                                </circle>
+                                                                <path class="opacity-75" fill="currentColor"
+                                                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                                                </path>
+                                                            </svg>
+                                                        </div>
+                                                        <img :src="newPhotoUrl || photoUrl" alt="Preview foto"
+                                                            class="h-full w-full object-cover">
+                                                    </div>
+                                                    <div class="text-xs text-slate-600">
+                                                        <p class="font-medium">Preview foto</p>
+                                                        <button type="button"
+                                                            class="text-slate-500 hover:text-slate-700"
+                                                            @click="newPhotoUrl = null; fileName = ''; document.getElementById('edit-photo-{{ $item->id }}').value = '';">
+                                                            Hapus foto baru
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                                            <button type="button" @click="closeModal()"
+                                                class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                                                Batal
+                                            </button>
+                                            <button type="submit"
+                                                class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+                                                Simpan
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div
+                    class="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+                    Belum ada saran yang dikirim.
+                </div>
+            @endforelse
+        </div>
+
+        <div class="flex justify-end">
+            {{ $saran->links() }}
+        </div>
+
+        <div class="sticky bottom-6">
+            <div class="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
+                <form method="POST" action="{{ route(auth()->user()->role . '.saran.store') }}" class="space-y-3"
+                    enctype="multipart/form-data" x-data="saranForm()">
+                    @csrf
+                    <label for="saran" class="text-sm font-medium text-slate-700">Kirim saran baru</label>
+                    <textarea id="saran" name="saran" rows="4"
+                        class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                        placeholder="Autorize textarea..." required>{{ old('saran') }}</textarea>
+                    @error('saran')
+                        <p class="text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <label for="photo"
+                                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+                                <i data-lucide="image-plus" class="h-5 w-5"></i>
+                            </label>
+                            <input id="photo" name="photo" type="file" accept="image/*" class="hidden"
+                                @change="preview($event)">
+                            <div class="text-xs text-slate-500">
+                                <p class="font-medium text-slate-600">Tambah foto</p>
+                                <p x-show="fileName" x-text="fileName"></p>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                            Submit
+                        </button>
+                    </div>
+
+                    <div x-show="previewUrl" x-cloak class="pt-2">
+                        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                            <div
+                                class="relative h-16 w-16 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                                <div x-show="isReading"
+                                    class="absolute inset-0 flex items-center justify-center bg-white/80">
+                                    <svg class="h-5 w-5 animate-spin text-slate-400"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10"
+                                            stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <img :src="previewUrl" alt="Preview foto" class="h-full w-full object-cover">
+                            </div>
+                            <div class="text-xs text-slate-600">
+                                <p class="font-medium">Preview foto</p>
+                                <button type="button" class="text-slate-500 hover:text-slate-700"
+                                    @click="clear()">Hapus foto</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function saranForm() {
+            return {
+                previewUrl: null,
+                fileName: '',
+                isReading: false,
+                preview(event) {
+                    const file = event.target.files?.[0];
+                    if (!file) {
+                        this.clear();
+                        return;
+                    }
+                    this.fileName = file.name;
+                    this.isReading = true;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        this.previewUrl = reader.result;
+                        this.isReading = false;
+                    };
+                    reader.onerror = () => {
+                        this.isReading = false;
+                    };
+                    reader.readAsDataURL(file);
+                },
+                clear() {
+                    this.previewUrl = null;
+                    this.fileName = '';
+                    const input = document.getElementById('photo');
+                    if (input) {
+                        input.value = '';
+                    }
+                }
+            }
+        }
+    </script>
+</x-layouts.app>

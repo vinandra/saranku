@@ -1,8 +1,14 @@
-import { createIcons, Navigation, Eye, EyeOff } from "lucide/dist/esm/lucide/src/lucide.js";
+import {
+    createIcons,
+    Navigation,
+    Eye,
+    EyeOff,
+    PencilLine,
+} from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
     createIcons({
-        icons: { Navigation, Eye, EyeOff },
+        icons: { Navigation, Eye, EyeOff, PencilLine },
     });
 }
 
