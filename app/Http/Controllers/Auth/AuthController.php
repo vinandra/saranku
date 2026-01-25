@@ -14,7 +14,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return back();
+            return redirect()->route('admin.dashboard');
         }
         return view('auth.login');
     }
@@ -22,7 +22,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         if (Auth::check()) {
-            return back();
+           return back();
         }
  
         $credentials = $request->validate([
@@ -34,7 +34,8 @@ class AuthController extends Controller
             'password.required' => 'Password tidak boleh kosong',
         ]);
  
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
  
             $user = Auth::user();
  

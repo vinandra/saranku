@@ -16,7 +16,7 @@ class MahasiswaSeeder extends Seeder
         Mahasiswa::create([
             'id' => 1,
             'user_id' => 3,
-            'nim' => 'A11.2022.14024',
+            'nim' => 'A11.2222.00000',
             'fakultas' => 'FIK',
             'prodi' => 'Teknik Informatika',
             'status_mahasiswa' => 'aktif',

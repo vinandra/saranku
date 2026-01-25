@@ -24,10 +24,17 @@
             -webkit-text-fill-color: white !important;
             caret-color: white;
         }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
     </style>
 </head>
 
-<body class="h-full antialiased bg-zinc-950 text-white flex items-center justify-center">
+<body
+    {{ $attributes->class('min-h-screen antialiased bg-zinc-950 text-white flex items-start sm:items-center justify-center overflow-y-auto') }}>
     {{ $slot }}
 </body>
 

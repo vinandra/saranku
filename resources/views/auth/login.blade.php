@@ -21,11 +21,16 @@
         </div>
 
         <div class="sm:mx-auto sm:w-full sm:max-w-sm" x-data="loginForm()">
-            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4" @submit.prevent="submit">
+            @if ($errors->any())
+                <div class="rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4" @submit="submit($event)">
                 @csrf
                 <!-- Email Input -->
                 <div>
-                    <label for="email" class="sr-only">Email address</label>
+                    <label id="email" for="email" class="sr-only">Email address</label>
                     <!-- Hidden label for accessibility/design match -->
                     <p class="block text-sm font-medium leading-6 text-white mb-2">Email address</p>
                     <div class="relative">
@@ -45,7 +50,8 @@
                 <!-- Password Input -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label for="password" class="block text-sm font-medium leading-6 text-white">Password</label>
+                        <label id="password" for="password"
+                            class="block text-sm font-medium leading-6 text-white">Password</label>
                         <div class="text-sm">
                             <a href="#"
                                 class="font-medium text-zinc-400 hover:text-white underline-offset-4 hover:underline">Forgot
@@ -79,9 +85,9 @@
 
                 <!-- Remember Me -->
                 <div class="flex items-center">
-                    <input id="remember-me" name="remember-me" type="checkbox"
+                    <input id="remember" name="remember" type="checkbox"
                         class="h-4 w-4 rounded border-zinc-800 bg-transparent text-white focus:ring-offset-zinc-950 focus:ring-white accent-white">
-                    <label for="remember-me" class="ml-2 block text-sm text-white">Remember me</label>
+                    <label for="remember" class="ml-2 block text-sm text-white">Remember me</label>
                 </div>
 
                 <!-- Login Button -->
@@ -106,7 +112,8 @@
 
             <p class="mt-8 text-center text-sm text-zinc-400">
                 Don't have an account?
-                <a href="#" class="font-medium leading-6 text-white hover:underline underline-offset-4">Sign
+                <a href="{{ route('register') }}"
+                    class="font-medium leading-6 text-white hover:underline underline-offset-4">Sign
                     up</a>
             </p>
         </div>
@@ -143,19 +150,16 @@
                     return re.test(email);
                 },
 
-                submit() {
+                submit(event) {
                     this.touched.email = true;
                     this.touched.password = true;
 
-                    if (!this.showEmailError && !this.showPasswordError) {
-                        this.isLoading = true;
-
-                        // Simulate API Login
-                        setTimeout(() => {
-                            this.isLoading = false;
-                            alert('Login successful!');
-                        }, 1500);
+                    if (this.showEmailError || this.showPasswordError) {
+                        event.preventDefault();
+                        return;
                     }
+
+                    this.isLoading = true;
                 }
             }
         }
