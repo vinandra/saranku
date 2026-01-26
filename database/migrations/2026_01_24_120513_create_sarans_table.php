@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sarans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->text('content');
             $table->enum('status', ['new', 'processing', 'completed'])->default('new');
             $table->string('label', 50)->nullable();

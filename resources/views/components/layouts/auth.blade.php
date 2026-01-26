@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-black">
+<html lang="en" class="h-full bg-white">
 
 <head>
     <meta charset="UTF-8">
@@ -20,9 +20,9 @@
         input:-webkit-autofill:hover,
         input:-webkit-autofill:focus,
         input:-webkit-autofill:active {
-            -webkit-box-shadow: 0 0 0 30px #09090b inset !important;
-            -webkit-text-fill-color: white !important;
-            caret-color: white;
+            -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+            -webkit-text-fill-color: #0f172a !important;
+            caret-color: #0f172a;
         }
 
         select {
@@ -34,7 +34,7 @@
 </head>
 
 <body
-    {{ $attributes->class('min-h-screen antialiased bg-zinc-950 text-white flex items-start sm:items-center justify-center overflow-y-auto') }}>
+    {{ $attributes->class('min-h-screen antialiased bg-slate-50 text-slate-900 flex items-start sm:items-center justify-center overflow-y-auto') }}>
     {{ $slot }}
     {!! app('flasher')->render() !!}
 </body>

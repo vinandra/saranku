@@ -39,7 +39,11 @@
                                 {{ $item->content }}
                             </p>
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                                <span>Dari: {{ $item->user?->nama ?? '-' }} ({{ $item->user?->email ?? '-' }})</span>
+                                <span>
+                                    Dari:
+                                    {{ $item->user?->nama ?? 'Anonim' }}
+                                    ({{ $item->user?->email ?? '-' }})
+                                </span>
                                 <span>·</span>
                                 <span>Label: {{ $item->label ?? '-' }}</span>
                                 <span>·</span>

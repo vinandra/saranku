@@ -5,11 +5,21 @@ import {
     EyeOff,
     PencilLine,
     ListChecks,
+    ArrowRight,
+    ImagePlus,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
     createIcons({
-        icons: { Navigation, Eye, EyeOff, PencilLine, ListChecks },
+        icons: {
+            Navigation,
+            Eye,
+            EyeOff,
+            PencilLine,
+            ListChecks,
+            ArrowRight,
+            ImagePlus,
+        },
     });
 }
 

@@ -5,24 +5,24 @@
         <div class="sm:mx-auto sm:w-full sm:max-w-sm text-center mb-8">
             <!-- Logo Icon -->
             <div class="flex justify-center mb-6">
-                <i data-lucide="navigation" class="h-8 w-8 text-white fill-white transform rotate-45"
+                <i data-lucide="navigation" class="h-8 w-8 text-slate-900 transform rotate-45"
                     style="transform: rotate(45deg);"></i>
             </div>
 
             <!-- Heading -->
-            <h2 class="text-2xl font-semibold tracking-tight text-white">
+            <h2 class="text-2xl font-semibold tracking-tight text-slate-900">
                 Log in to your account
             </h2>
 
             <!-- Subtitle -->
-            <p class="mt-2 text-sm text-zinc-400">
+            <p class="mt-2 text-sm text-slate-500">
                 Enter your email and password below to log in
             </p>
         </div>
 
         <div class="sm:mx-auto sm:w-full sm:max-w-sm" x-data="loginForm()">
             @if ($errors->any())
-                <div class="rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -33,17 +33,17 @@
                 <div>
                     <label id="email" for="email" class="sr-only">Email address</label>
                     <!-- Hidden label for accessibility/design match -->
-                    <p class="block text-sm font-medium leading-6 text-white mb-2">Email address</p>
+                    <p class="block text-sm font-medium leading-6 text-slate-700 mb-2">Email address</p>
                     <div class="relative">
                         <input id="email" name="email" type="email" autocomplete="email"
                             placeholder="m@example.com" x-model="email" @blur="touched.email = true"
                             @input="touched.email = true"
                             :class="{
-                                'border-red-500 focus:ring-red-500': showEmailError,
-                                'border-zinc-800 focus:ring-white': !
+                                'border-red-500 focus:ring-red-200': showEmailError,
+                                'border-slate-200 focus:ring-slate-200': !
                                     showEmailError
                             }"
-                            class="block w-full rounded-md border bg-transparent py-2.5 px-3 text-white shadow-sm ring-1 ring-inset ring-transparent placeholder:text-zinc-500 focus:ring-1 focus:ring-inset sm:text-sm sm:leading-6 transition-colors outline-none">
+                            class="block w-full rounded-md border bg-white py-2.5 px-3 text-slate-900 shadow-sm ring-1 ring-inset ring-transparent placeholder:text-slate-400 focus:ring-1 focus:ring-inset sm:text-sm sm:leading-6 transition-colors outline-none">
                     </div>
                     <p x-show="showEmailError" x-cloak class="mt-1 text-xs text-red-500" x-text="emailErrorMessage"></p>
                 </div>
@@ -52,10 +52,10 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label id="password" for="password"
-                            class="block text-sm font-medium leading-6 text-white">Password</label>
+                            class="block text-sm font-medium leading-6 text-slate-700">Password</label>
                         <div class="text-sm">
                             <a href="#"
-                                class="font-medium text-zinc-400 hover:text-white underline-offset-4 hover:underline">Forgot
+                                class="font-medium text-slate-500 hover:text-slate-900 underline-offset-4 hover:underline">Forgot
                                 password?</a>
                         </div>
                     </div>
@@ -64,14 +64,14 @@
                             autocomplete="current-password" placeholder="" x-model="password"
                             @blur="touched.password = true" @input="touched.password = true"
                             :class="{
-                                'border-red-500 focus:ring-red-500': showPasswordError,
-                                'border-zinc-800 focus:ring-white':
+                                'border-red-500 focus:ring-red-200': showPasswordError,
+                                'border-slate-200 focus:ring-slate-200':
                                     !showPasswordError
                             }"
-                            class="block w-full rounded-md border bg-transparent py-2.5 pl-3 pr-10 text-white shadow-sm ring-1 ring-inset ring-transparent placeholder:text-zinc-500 focus:ring-1 focus:ring-inset sm:text-sm sm:leading-6 transition-colors outline-none">
+                            class="block w-full rounded-md border bg-white py-2.5 pl-3 pr-10 text-slate-900 shadow-sm ring-1 ring-inset ring-transparent placeholder:text-slate-400 focus:ring-1 focus:ring-inset sm:text-sm sm:leading-6 transition-colors outline-none">
                         <!-- Show/Hide Password Button -->
                         <button type="button" @click="showPassword = !showPassword"
-                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-white focus:outline-none cursor-pointer"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer"
                             tabindex="-1">
                             <span x-show="!showPassword">
                                 <i data-lucide="eye" class="h-4 w-4"></i>
@@ -87,17 +87,17 @@
                 <!-- Remember Me -->
                 <div class="flex items-center">
                     <input id="remember" name="remember" type="checkbox"
-                        class="h-4 w-4 rounded border-zinc-800 bg-transparent text-white focus:ring-offset-zinc-950 focus:ring-white accent-white">
-                    <label for="remember" class="ml-2 block text-sm text-white">Remember me</label>
+                        class="h-4 w-4 rounded border-slate-300 bg-white text-slate-900 focus:ring-offset-white focus:ring-slate-900 accent-slate-900">
+                    <label for="remember" class="ml-2 block text-sm text-slate-700">Remember me</label>
                 </div>
 
                 <!-- Login Button -->
                 <div>
                     <button type="submit" :disabled="isLoading"
-                        class="flex w-full justify-center rounded-md bg-white px-3 py-2.5 text-sm font-semibold leading-6 text-black shadow-[0_0_0_1px_rgba(255,255,255,0.1)] hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-70 disabled:cursor-not-allowed transition-all mt-6">
+                        class="flex w-full justify-center rounded-md bg-slate-900 px-3 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-70 disabled:cursor-not-allowed transition-all mt-6">
                         <span x-show="!isLoading">Log in</span>
                         <div x-show="isLoading" x-cloak class="flex items-center">
-                            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg"
+                            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                     stroke-width="4"></circle>
@@ -111,10 +111,10 @@
                 </div>
             </form>
 
-            <p class="mt-8 text-center text-sm text-zinc-400">
+            <p class="mt-8 text-center text-sm text-slate-500">
                 Don't have an account?
                 <a href="{{ route('register') }}"
-                    class="font-medium leading-6 text-white hover:underline underline-offset-4">Sign
+                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Sign
                     up</a>
             </p>
         </div>
