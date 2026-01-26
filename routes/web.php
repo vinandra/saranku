@@ -3,7 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\User\SaranController;
-use App\Http\Controllers\Staff\DaftarSaranController;
+use App\Http\Controllers\Staff\DaftarSaranController as StaffDaftarSaranController;
+use App\Http\Controllers\Admin\DaftarSaranController as AdminDaftarSaranController;
 use App\Http\Controllers\User\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -22,6 +23,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/dashboard', function (){
             return view('pages.dashboard');
         })->name('dashboard');
+        Route::resource('daftarSaran', AdminDaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'role:mahasiswa'])
@@ -41,7 +43,7 @@ Route::middleware(['auth', 'staff_type:fasilitas'])
         Route::get('/dashboard', function () {
             return view('pages.dashboard');
         })->name('dashboard');
-        Route::resource('daftarSaran', DaftarSaranController::class);
+        Route::resource('daftarSaran', StaffDaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'staff_type:akademik'])
@@ -51,7 +53,7 @@ Route::middleware(['auth', 'staff_type:akademik'])
         Route::get('/dashboard', function () {
             return view('pages.dashboard');
         })->name('dashboard');
-        Route::resource('daftarSaran', DaftarSaranController::class);
+        Route::resource('daftarSaran', StaffDaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'staff_type:tu'])
@@ -61,7 +63,7 @@ Route::middleware(['auth', 'staff_type:tu'])
         Route::get('/dashboard', function () {
             return view('pages.dashboard');
         })->name('dashboard');
-        Route::resource('daftarSaran', DaftarSaranController::class);
+        Route::resource('daftarSaran', StaffDaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'staff_type:kemahasiswaan'])
@@ -71,7 +73,7 @@ Route::middleware(['auth', 'staff_type:kemahasiswaan'])
         Route::get('/dashboard', function () {
             return view('pages.dashboard');
         })->name('dashboard');
-        Route::resource('daftarSaran', DaftarSaranController::class);
+        Route::resource('daftarSaran', StaffDaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'staff_type:keuangan'])
@@ -81,5 +83,5 @@ Route::middleware(['auth', 'staff_type:keuangan'])
         Route::get('/dashboard', function () {
             return view('pages.dashboard');
         })->name('dashboard');  
-        Route::resource('daftarSaran', DaftarSaranController::class);
+        Route::resource('daftarSaran', StaffDaftarSaranController::class);
     });

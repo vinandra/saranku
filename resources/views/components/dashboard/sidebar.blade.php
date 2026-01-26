@@ -20,6 +20,12 @@
                     class="h-4 w-4 {{ request()->is('admin/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 <span x-show="!sidebarCollapsed">Dashboard</span>
             </a>
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('admin/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('admin.daftarSaran.index') }}">
+                <i data-lucide="ListChecks"
+                    class="h-4 w-4 {{ request()->is('admin/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                <span x-show="!sidebarCollapsed">Daftar Saran</span>
+            </a>
         </nav>
     @endif
 

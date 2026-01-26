@@ -43,15 +43,14 @@ class DaftarSaranController extends Controller
         return view($view, compact('saran'));
     }
 
-    public function update(Request $request, Saran $daftar_questionnaire)
+    public function update(Request $request, Saran $daftarSaran)
     {
         $request->validate([
             'status' => ['required', Rule::in(['new', 'processing', 'completed'])]
         ]);
 
-        $daftar_questionnaire->update([
-            'status' => $request->string('status')
-        ]);
+        $daftarSaran->status = $request->input('status');
+        $daftarSaran->save();
 
         $staffType = optional(auth()->user()->staff)->jenis_staff;
 

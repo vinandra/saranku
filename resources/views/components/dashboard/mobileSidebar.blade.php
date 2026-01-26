@@ -25,6 +25,12 @@
                     class="h-4 w-4 {{ request()->is('admin/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 Dashboard
             </a>
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('admin/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route('admin.daftarSaran.index') }}">
+                <i data-lucide="ListChecks"
+                    class="h-4 w-4 {{ request()->is('admin/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                Daftar Saran
+            </a>
         </nav>
     @endif
 
@@ -41,6 +47,23 @@
                 <i data-lucide="pencil-line"
                     class="h-4 w-4 {{ request()->is('mahasiswa/saran*') ? 'text-white' : 'text-slate-500' }}"></i>
                 Saran
+            </a>
+        </nav>
+    @endif
+
+    @if (auth()->check() && auth()->user()->role === 'staff')
+        <nav class="mt-8 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.dashboard') }}">
+                <i data-lucide="layout-dashboard"
+                    class="h-4 w-4 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
+                Dashboard
+            </a>
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.daftarSaran.index') }}">
+                <i data-lucide="ListChecks"
+                    class="h-4 w-4 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                Daftar Saran
             </a>
         </nav>
     @endif
