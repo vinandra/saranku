@@ -62,12 +62,12 @@ class AuthController extends Controller
                 $staffType = optional($user->staff)->jenis_staff;
 
                 $staffRoutes = [
-                    'staff_fasilitas' => 'staff.fasilitas.dashboard',
-                    'staff_akademik' => 'staff.akademik.dashboard',
-                    'staff_tu' => 'staff.tu.dashboard',
-                    'staff_kemahasiswaan' => 'staff.kemahasiswaan.dashboard',
-                    'staff_keuangan' => 'staff.keuangan.dashboard',
-                    'staff_umum' => 'staff.umum.dashboard',
+                    'fasilitas' => 'fasilitas.dashboard',
+                    'akademik' => 'akademik.dashboard',
+                    'tu' => 'tu.dashboard',
+                    'kemahasiswaan' => 'kemahasiswaan.dashboard',
+                    'keuangan' => 'keuangan.dashboard',
+                    'umum' => 'umum.dashboard',
                 ];
 
                 if ($staffType && array_key_exists($staffType, $staffRoutes)) {

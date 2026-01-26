@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\User\SaranController;
+use App\Http\Controllers\Staff\DaftarSaranController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,7 +20,7 @@ Route::middleware(['auth', 'role:admin'])
     ->as('admin.')
     ->group(function () {
         Route::get('/dashboard', function (){
-            return view('pages.admin.dashboard');
+            return view('pages.dashboard');
         })->name('dashboard');
     });
 
@@ -28,8 +29,57 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->as('mahasiswa.')
     ->group(function () {
         Route::get('/dashboard', function() {
-            return view('pages.user.dashboard');
+            return view('pages.dashboard');
         })->name('dashboard');
         Route::resource('saran', SaranController::class);
     });
 
+Route::middleware(['auth', 'staff_type:fasilitas'])
+    ->prefix('fasilitas')
+    ->as('fasilitas.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.dashboard');
+        })->name('dashboard');
+        Route::resource('daftarSaran', DaftarSaranController::class);
+    });
+
+Route::middleware(['auth', 'staff_type:akademik'])
+    ->prefix('akademik')
+    ->as('akademik.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.dashboard');
+        })->name('dashboard');
+        Route::resource('daftarSaran', DaftarSaranController::class);
+    });
+
+Route::middleware(['auth', 'staff_type:tu'])
+    ->prefix('tu')
+    ->as('tu.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.dashboard');
+        })->name('dashboard');
+        Route::resource('daftarSaran', DaftarSaranController::class);
+    });
+
+Route::middleware(['auth', 'staff_type:kemahasiswaan'])
+    ->prefix('kemahasiswaan')
+    ->as('kemahasiswaan.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.dashboard');
+        })->name('dashboard');
+        Route::resource('daftarSaran', DaftarSaranController::class);
+    });
+
+Route::middleware(['auth', 'staff_type:keuangan'])
+    ->prefix('keuangan')
+    ->as('keuangan.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.dashboard');
+        })->name('dashboard');  
+        Route::resource('daftarSaran', DaftarSaranController::class);
+    });

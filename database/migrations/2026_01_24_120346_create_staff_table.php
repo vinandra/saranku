@@ -17,13 +17,13 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('nip', 30)->unique();
             $table->enum('jenis_staff', [
-                'staff_fasilitas',
-                'staff_akademik',
-                'staff_tu',
-                'staff_kemahasiswaan',
-                'staff_keuangan',
-                'staff_umum'
-            ])->default('staff_umum');
+                'fasilitas',
+                'akademik',
+                'tu',
+                'kemahasiswaan',
+                'keuangan',
+                'umum'
+            ])->default('umum');
             $table->timestamps();
         });
     }
