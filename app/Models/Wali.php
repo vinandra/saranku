@@ -2,21 +2,25 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Staff extends Model
+class Wali extends Model
 {
-    use HasFactory;
+    protected $table = 'wali';
 
     protected $fillable = [
         'user_id',
-        'nip',
-        'jenis_staff',
+        'mahasiswa_id',
+        'hubungan',
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function mahasiswa()
+    {
+        return $this->belongsTo(Mahasiswa::class);
     }
 }

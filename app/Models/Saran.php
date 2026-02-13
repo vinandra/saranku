@@ -2,20 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Saran extends Model
 {
-    use HasFactory;
+    protected $table = 'saran';
 
     protected $fillable = [
         'user_id',
+        'departemen_id',
         'content',
         'status',
         'label',
         'svm_score',
-        'departemen',
         'sentimen',
         'sub_label',
         'subsub_label',
@@ -26,6 +25,11 @@ class Saran extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function departemen()
+    {
+        return $this->belongsTo(Departemen::class);
     }
 
     public function getStatusLabelAttribute()

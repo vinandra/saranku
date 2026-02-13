@@ -18,13 +18,18 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'role_id',
         'nama',
         'email',
         'password',
-        'role',
         'jenis_kelamin',
         'tanggal_lahir',
     ];
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
 
     public function mahasiswa()
     {

@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mahasiswas', function (Blueprint $table) {
+        Schema::create('mahasiswa', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('nim', 20)->unique();
-            $table->char('fakultas', 3);
-            $table->string('prodi', 100);
+            $table->char('fakultas', 5);
+            $table->string('prodi', 50);
             $table->enum('status_mahasiswa', ['aktif', 'cuti', 'lulus', 'dropout'])->default('aktif');
             $table->timestamps();
         });
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('mahasiswas');
+        Schema::dropIfExists('mahasiswa');
     }
 };

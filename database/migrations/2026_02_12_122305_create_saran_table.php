@@ -11,19 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('sarans', function (Blueprint $table) {
+        Schema::create('saran', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('departemen_id')->nullable()->constrained('departemen')->nullOnDelete();
             $table->text('content');
-            $table->enum('status', ['new', 'processing', 'completed'])->default('new');
+            $table->enum('status', ['new', 'read', 'processing', 'completed'])->default('new');
             $table->string('label', 50)->nullable();
-            $table->double('svm_score')->nullable();
-            $table->string('departemen', 50)->nullable();
+            $table->float('svm_score')->nullable();
             $table->enum('sentimen', ['positif', 'negatif'])->nullable();
             $table->string('sub_label', 100)->nullable();
             $table->string('subsub_label', 100)->nullable();
-            $table->unsignedBigInteger('api_id')->nullable();
-            $table->string('photo_proof')->nullable();
+            $table->string('api_id')->nullable();
+            $table->string('photo_proof', 255)->nullable();
             $table->timestamps();
         });
     }
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sarans');
+        Schema::dropIfExists('saran');
     }
 };
