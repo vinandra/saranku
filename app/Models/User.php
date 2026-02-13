@@ -36,9 +36,14 @@ class User extends Authenticatable
         return $this->hasOne(Mahasiswa::class);
     }
 
-    public function staff()
+    public function pegawai()
     {
-        return $this->hasOne(Staff::class);
+        return $this->hasOne(Pegawai::class);
+    }
+
+    public function wali()
+    {
+        return $this->hasOne(Wali::class);
     }
 
     public function saran()

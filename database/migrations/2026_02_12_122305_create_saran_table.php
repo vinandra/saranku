@@ -17,13 +17,9 @@ return new class extends Migration
             $table->foreignId('departemen_id')->nullable()->constrained('departemen')->nullOnDelete();
             $table->text('content');
             $table->enum('status', ['new', 'read', 'processing', 'completed'])->default('new');
-            $table->string('label', 50)->nullable();
-            $table->float('svm_score')->nullable();
-            $table->enum('sentimen', ['positif', 'negatif'])->nullable();
-            $table->string('sub_label', 100)->nullable();
-            $table->string('subsub_label', 100)->nullable();
-            $table->string('api_id')->nullable();
+            $table->text('response_text')->nullable();
             $table->string('photo_proof', 255)->nullable();
+            $table->string('response_photo', 255)->nullable();
             $table->timestamps();
         });
     }

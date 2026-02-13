@@ -32,6 +32,11 @@ class Saran extends Model
         return $this->belongsTo(Departemen::class);
     }
 
+    public function klasifikasi()
+    {
+        return $this->hasMany(Klasifikasi::class);
+    }
+
     public function getStatusLabelAttribute()
     {
         return match($this->status){

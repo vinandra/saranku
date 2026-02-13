@@ -14,17 +14,14 @@ class SaranSeeder extends Seeder
     public function run(): void
     {
         Saran::create([
+            'id' => 1,
             'user_id' => 9,
             'departemen_id' => 1, 
             'content' => 'AC di ruang kelas panas sekali',
             'status' => 'new',
-            'label' => 'Fasilitas',
-            'svm_score' => 0.57219328433,
-            'sentimen' => 'negatif',
-            'sub_label' => 'AC',
-            'subsub_label' => 'Rusak',
-            'api_id' => null,
+            'response_text' => 'Baiklah, kami akan segera memperbaiki AC tersebut',
             'photo_proof' => null,
+            'response_photo' => null,
         ]);
     }
 }
