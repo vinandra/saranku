@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +23,7 @@ class RoleMiddleware
             return redirect()->route('login');
         }
 
-        if ($user->role !== $role) {
+        if ($user->role_id !== Role::ROLE_ADMIN && $user->role_id !== Role::ROLE_STAFF && $user->role_id !== Role::ROLE_USER) {
             return response('Unauthorized', 403);
         }
 

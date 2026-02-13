@@ -16,72 +16,34 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.perform');
 
-Route::middleware(['auth', 'role:admin'])
+Route::middleware(['auth', 'role:Role::ROLE_ADMIN'])
     ->prefix('admin')
     ->as('admin.')
     ->group(function () {
         Route::get('/dashboard', function (){
-            return view('pages.dashboard');
+            return view('pages.admin.dashboard');
         })->name('dashboard');
         Route::resource('daftarSaran', AdminDaftarSaranController::class);
     });
 
-Route::middleware(['auth', 'role:mahasiswa'])
-    ->prefix('mahasiswa')
-    ->as('mahasiswa.')
+Route::middleware(['auth', 'role:Role::ROLE_STAFF'])
+        ->prefix('staff')
+        ->as('staff.')
+        ->group(function () {
+            Route::get('/dashboard', function () {
+                return view('pages.staff.dashboard');
+            })->name('dashboard');
+            Route::resource('daftarSaran', StaffDaftarSaranController::class);
+        });
+    
+Route::middleware(['auth', 'role:Role::ROLE_USER'])
+    ->prefix('user')
+    ->as('user.')
     ->group(function () {
         Route::get('/dashboard', function() {
-            return view('pages.dashboard');
+            return view('pages.user.dashboard');
         })->name('dashboard');
         Route::resource('saran', SaranController::class);
     });
 
-Route::middleware(['auth', 'staff_type:fasilitas'])
-    ->prefix('fasilitas')
-    ->as('fasilitas.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.dashboard');
-        })->name('dashboard');
-        Route::resource('daftarSaran', StaffDaftarSaranController::class);
-    });
 
-Route::middleware(['auth', 'staff_type:akademik'])
-    ->prefix('akademik')
-    ->as('akademik.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.dashboard');
-        })->name('dashboard');
-        Route::resource('daftarSaran', StaffDaftarSaranController::class);
-    });
-
-Route::middleware(['auth', 'staff_type:tu'])
-    ->prefix('tu')
-    ->as('tu.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.dashboard');
-        })->name('dashboard');
-        Route::resource('daftarSaran', StaffDaftarSaranController::class);
-    });
-
-Route::middleware(['auth', 'staff_type:kemahasiswaan'])
-    ->prefix('kemahasiswaan')
-    ->as('kemahasiswaan.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.dashboard');
-        })->name('dashboard');
-        Route::resource('daftarSaran', StaffDaftarSaranController::class);
-    });
-
-Route::middleware(['auth', 'staff_type:keuangan'])
-    ->prefix('keuangan')
-    ->as('keuangan.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.dashboard');
-        })->name('dashboard');  
-        Route::resource('daftarSaran', StaffDaftarSaranController::class);
-    });

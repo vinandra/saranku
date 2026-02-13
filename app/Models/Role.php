@@ -14,4 +14,8 @@ class Role extends Model
     {
         return $this->hasMany(User::class);
     }
+
+    public const ROLE_ADMIN = 1;
+    public const ROLE_STAFF = 2;
+    public const ROLE_USER = 3;
 }

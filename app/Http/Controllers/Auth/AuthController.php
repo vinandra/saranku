@@ -2,22 +2,23 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use function Flasher\Prime\flash;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-
-use function Flasher\Prime\flash;
 
 class AuthController extends Controller
 {
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('admin.dashboard');
+            return back();
         }
         return view('auth.login');
     }
@@ -41,44 +42,21 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             $user = Auth::user();
-
-            if ($user->role === 'admin') {
+            if ($user->role_id === Role::ROLE_ADMIN) {
                 return redirect()->route('admin.dashboard');
             }
 
-            if ($user->role === 'dosen') {
-                return redirect()->route('dashboard');
+            if ($user->role_id === Role::ROLE_STAFF) {
+                return redirect()->route('staff.dashboard');
             }
 
-            if ($user->role === 'guest') {
-                return redirect()->route('guest.dashboard');
+            if ($user->role_id === Role::ROLE_USER) {
+            return redirect()->route('user.dashboard');
             }
 
-            if ($user->role === 'orangtua') {
-                return redirect()->route('orangtua.dashboard');
-            }
-
-            if ($user->role === 'staff') {
-                $staffType = optional($user->staff)->jenis_staff;
-
-                $staffRoutes = [
-                    'fasilitas' => 'fasilitas.dashboard',
-                    'akademik' => 'akademik.dashboard',
-                    'tu' => 'tu.dashboard',
-                    'kemahasiswaan' => 'kemahasiswaan.dashboard',
-                    'keuangan' => 'keuangan.dashboard',
-                    'umum' => 'umum.dashboard',
-                ];
-
-                if ($staffType && array_key_exists($staffType, $staffRoutes)) {
-                    return redirect()->route($staffRoutes[$staffType]);
-                }
-
-                abort(403, 'Unauthorized');
-            }
-
-            return redirect()->route('mahasiswa.dashboard');
+            abort(403, 'Unauthorized');
         }
+
         flash()->error('Email atau Password Salah !');
         return back()->withInput($request->only('email'));
     }

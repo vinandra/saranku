@@ -12,7 +12,7 @@
         </div>
     </div>
 
-    @if (auth()->check() && auth()->user()->role === 'admin')
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_ADMIN)
         <nav class="mt-10 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
             <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('admin/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
                 :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('admin.dashboard') }}">
@@ -29,41 +29,40 @@
         </nav>
     @endif
 
-    @if (auth()->check() && auth()->user()->role === 'mahasiswa')
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_STAFF)
         <nav class="mt-10 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('mahasiswa/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('mahasiswa.dashboard') }}">
-                <i data-lucide="layout-dashboard"
-                    class="h-4 w-4 {{ request()->is('mahasiswa/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
-                <span x-show="!sidebarCollapsed">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('mahasiswa/saran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('mahasiswa.saran.index') }}">
-                <i data-lucide="pencil-line"
-                    class="h-4 w-4 {{ request()->is('mahasiswa/saran*') ? 'text-white' : 'text-slate-500' }}"></i>
-                <span x-show="!sidebarCollapsed">Saran</span>
-            </a>
-        </nav>
-    @endif
-
-    @if (auth()->check() && auth()->user()->role === 'staff')
-        <nav class="mt-10 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                :class="sidebarCollapsed ? 'justify-center px-0' : ''"
-                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.dashboard') }}">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('staff/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('staff.dashboard') }}">
                 <i data-lucide="layout-dashboard"
                     class="h-4 w-4 {{ request()->is('admin/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 <span x-show="!sidebarCollapsed">Dashboard</span>
             </a>
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                :class="sidebarCollapsed ? 'justify-center px-0' : ''"
-                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.daftarSaran.index') }}">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('staff/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('staff.daftarSaran.index') }}">
                 <i data-lucide="ListChecks"
                     class="h-4 w-4 {{ request()->is('admin/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 <span x-show="!sidebarCollapsed">Daftar Saran</span>
             </a>
         </nav>
     @endif
+
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_USER)
+        <nav class="mt-10 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('user/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('user.dashboard') }}">
+                <i data-lucide="layout-dashboard"
+                    class="h-4 w-4 {{ request()->is('user/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
+                <span x-show="!sidebarCollapsed">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('user/saran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                :class="sidebarCollapsed ? 'justify-center px-0' : ''" href="{{ route('user.saran.index') }}">
+                <i data-lucide="pencil-line"
+                    class="h-4 w-4 {{ request()->is('user/saran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                <span x-show="!sidebarCollapsed">Saran</span>
+            </a>
+        </nav>
+    @endif
+
 
     <div
         class="sticky bottom-4 mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white/95 p-2 text-sm text-slate-500 shadow-[0_10px_30px_rgba(15,23,42,0.08)] backdrop-blur">
