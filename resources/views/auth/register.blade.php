@@ -138,16 +138,25 @@
 
                 <!-- Date of Birth -->
                 <div class="sm:col-span-1">
-                    <label for="tanggal_lahir" class="block text-sm font-medium leading-6 text-slate-700 mb-2">Date of
-                        Birth</label>
+                    <label for="tanggal_lahir" class="block text-sm font-medium leading-6 text-slate-700 mb-2">
+                        Date of Birth
+                    </label>
                     <div class="relative">
-                        <input id="tanggal_lahir" name="tanggal_lahir" type="date"
+                        <input
+                            id="tanggal_lahir"
+                            name="tanggal_lahir"
+                            type="date"
                             x-model="formData.tanggal_lahir"
-                            class="block w-full rounded-md border border-slate-200 bg-white py-2.5 px-3 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-200 sm:text-sm sm:leading-6 transition-colors outline-none [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:w-full">
-                        <div
-                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+                            class="block w-full rounded-md border border-slate-200 bg-white py-2.5 pl-3 pr-10 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-200 sm:text-sm sm:leading-6 transition-colors outline-none"
+                        >
+                        <button
+                            type="button"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 focus:outline-none"
+                            onclick="document.getElementById('tanggal_lahir')?.showPicker?.()"
+                            tabindex="-1"
+                        >
                             <i data-lucide="calendar" class="h-4 w-4"></i>
-                        </div>
+                        </button>
                     </div>
                     @error('tanggal_lahir')
                         <p class="mt-1 text-xs text-red-500">{{ $message }}</p>

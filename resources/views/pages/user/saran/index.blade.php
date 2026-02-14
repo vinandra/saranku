@@ -19,29 +19,37 @@
                                 {{ $item->content }}
                             </p>
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                                <span>Status: {{ $item->status }}</span>
+                                <span>Status: {{ $item->status_label }}</span>
                                 <span>·</span>
-                                <span>Label: {{ $item->label ?? '-' }}</span>
+                                <span>Label: {{ optional($item->klasifikasiTerbaru)->label ?? '-' }}</span>
                                 <span>·</span>
-                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                <span>Departemen: {{ optional($item->departemen)->nama ?? '-' }}</span>
                                 <span>·</span>
-                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                                <span>Sentimen: {{ optional($item->klasifikasiTerbaru)->sentimen ?? '-' }}</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2" x-data="{
-                            open: false,
+                            isDetailOpen: false,
+                            isEditOpen: false,
                             content: @js($item->content),
                             photoUrl: @js($item->photo_proof ? asset('storage/' . $item->photo_proof) : null),
+                            responsePhotoUrl: @js($item->response_photo ? asset('storage/' . $item->response_photo) : null),
                             newPhotoUrl: null,
                             fileName: '',
                             isReading: false,
-                            openModal() {
-                                this.open = true;
+                            openDetailModal() {
+                                this.isDetailOpen = true;
+                            },
+                            closeDetailModal() {
+                                this.isDetailOpen = false;
+                            },
+                            openEditModal() {
+                                this.isEditOpen = true;
                                 this.newPhotoUrl = null;
                                 this.fileName = '';
                             },
-                            closeModal() {
-                                this.open = false;
+                            closeEditModal() {
+                                this.isEditOpen = false;
                                 this.newPhotoUrl = null;
                                 this.fileName = '';
                                 const input = document.getElementById('edit-photo-{{ $item->id }}');
@@ -69,16 +77,16 @@
                                 reader.readAsDataURL(file);
                             }
                         }">
-                            <a href="{{ route(auth()->user()->role . '.saran.show', $item->id) }}"
+                            <button type="button" @click="openDetailModal()"
                                 class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
                                 <i data-lucide="eye" class="h-4 w-4"></i>
-                            </a>
-                            <button type="button" @click="openModal()"
+                            </button>
+                            <button type="button" @click="openEditModal()"
                                 class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
                                 <i data-lucide="pencil" class="h-4 w-4"></i>
                             </button>
                             <form method="POST"
-                                action="{{ route(auth()->user()->role . '.saran.destroy', $item->id) }}"
+                                action="{{ route('user.saran.destroy', $item->id) }}"
                                 onsubmit="return confirm('Hapus saran ini?')">
                                 @csrf
                                 @method('DELETE')
@@ -88,19 +96,165 @@
                                 </button>
                             </form>
 
-                            <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
-                                <div class="absolute inset-0 bg-slate-900/40" @click="closeModal()"></div>
+                            <!-- Detail Modal -->
+                            <div x-show="isDetailOpen" x-cloak
+                                class="fixed inset-0 z-40 flex items-center justify-center">
+                                <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+                                    @click="closeDetailModal()"></div>
+                                <div
+                                    class="relative mx-4 max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/5">
+                                    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                                        <div>
+                                            <h2 class="text-base font-semibold text-slate-900">Detail Saran</h2>
+                                            <p class="mt-1 text-xs text-slate-500">Ringkasan saran, klasifikasi, dan
+                                                tanggapan
+                                            </p>
+                                        </div>
+                                        <button type="button" @click="closeDetailModal()"
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100">
+                                            <i data-lucide="x" class="h-4 w-4"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="grid gap-0 border-b border-slate-100 bg-slate-50/60 px-5 py-3 text-xs">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                                                {{ $item->status_label }}
+                                            </span>
+
+                                            @php
+                                                $label = optional($item->klasifikasiTerbaru)->label;
+                                                $sentimen = optional($item->klasifikasiTerbaru)->sentimen;
+                                            @endphp
+
+                                            <span @class([
+                                                'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1',
+                                                'bg-amber-50 text-amber-700 ring-amber-100' => $label,
+                                                'bg-slate-50 text-slate-600 ring-slate-200' => !$label,
+                                            ])>
+                                                <i data-lucide="tag" class="h-3 w-3"></i>
+                                                {{ $label ?? 'Belum diklasifikasi' }}
+                                            </span>
+
+                                            <span @class([
+                                                'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1',
+                                                'bg-emerald-50 text-emerald-700 ring-emerald-100' => $sentimen === 'positif',
+                                                'bg-rose-50 text-rose-700 ring-rose-100' => $sentimen === 'negatif',
+                                                'bg-slate-50 text-slate-600 ring-slate-200' => !$sentimen,
+                                            ])>
+                                                <i data-lucide="smile-plus" class="h-3 w-3"></i>
+                                                {{ $sentimen ? ucfirst($sentimen) : 'Sentimen belum tersedia' }}
+                                            </span>
+
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200">
+                                                <i data-lucide="building-2" class="h-3 w-3"></i>
+                                                {{ $item->departemen->nama ?? 'Departemen belum ditentukan' }}
+                                            </span>
+                                        </div>
+
+                                        <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                                            <span class="inline-flex items-center gap-1">
+                                                <i data-lucide="calendar-clock" class="h-3 w-3"></i>
+                                                {{ $item->created_at?->format('d M Y, H:i') ?? '-' }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid gap-6 px-5 py-5 text-sm text-slate-700 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)]">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <p
+                                                    class="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500">
+                                                    Isi Saran</p>
+                                                <div
+                                                    class="rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-3 text-sm text-slate-800">
+                                                    <p class="whitespace-pre-line leading-relaxed">
+                                                        {{ $item->content }}</p>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <p
+                                                    class="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500">
+                                                    Tanggapan</p>
+                                                @if ($item->response_text)
+                                                    <div
+                                                        class="rounded-xl border border-emerald-100 bg-emerald-50/60 px-3.5 py-3 text-sm text-emerald-900">
+                                                        <p class="whitespace-pre-line leading-relaxed">
+                                                            {{ $item->response_text }}</p>
+                                                    </div>
+                                                @else
+                                                    <div
+                                                        class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-3.5 py-3 text-xs text-slate-500">
+                                                        Belum ada tanggapan untuk saran ini.
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-4">
+                                            <div class="grid gap-4 sm:grid-cols-2">
+                                                <div>
+                                                    <p
+                                                        class="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+                                                        Bukti Foto</p>
+                                                    @if ($item->photo_proof)
+                                                        <img src="{{ asset('storage/' . $item->photo_proof) }}"
+                                                            alt="Bukti foto"
+                                                            class="h-40 w-full rounded-xl border border-slate-200 object-cover">
+                                                    @else
+                                                        <div
+                                                            class="flex h-40 w-full items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-xs text-slate-500">
+                                                            Tidak ada bukti foto.
+                                                        </div>
+                                                    @endif
+                                                </div>
+
+                                                <div>
+                                                    <p
+                                                        class="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+                                                        Foto Tanggapan</p>
+                                                    @if ($item->response_photo)
+                                                        <img src="{{ asset('storage/' . $item->response_photo) }}"
+                                                            alt="Foto tanggapan"
+                                                            class="h-40 w-full rounded-xl border border-slate-200 object-cover">
+                                                    @else
+                                                        <div
+                                                            class="flex h-40 w-full items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-xs text-slate-500">
+                                                            Tidak ada foto tanggapan.
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">
+                                        <button type="button" @click="closeDetailModal()"
+                                            class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">
+                                            Tutup
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Edit Modal -->
+                            <div x-show="isEditOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
+                                <div class="absolute inset-0 bg-slate-900/40" @click="closeEditModal()"></div>
                                 <div class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
                                     <div class="flex items-center justify-between">
                                         <h2 class="text-lg font-semibold text-slate-900">Edit Saran</h2>
-                                        <button type="button" @click="closeModal()"
+                                        <button type="button" @click="closeEditModal()"
                                             class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100">
                                             <i data-lucide="x" class="h-4 w-4"></i>
                                         </button>
                                     </div>
 
                                     <form method="POST"
-                                        action="{{ route(auth()->user()->role . '.saran.update', $item->id) }}"
+                                        action="{{ route('user.saran.update', $item->id) }}"
                                         class="mt-4 space-y-4" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
@@ -162,7 +316,7 @@
                                         </div>
 
                                         <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                                            <button type="button" @click="closeModal()"
+                                            <button type="button" @click="closeEditModal()"
                                                 class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
                                                 Batal
                                             </button>
@@ -191,7 +345,7 @@
 
         <div class="sticky bottom-6">
             <div class="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
-                <form method="POST" action="{{ route(auth()->user()->role . '.saran.store') }}" class="space-y-3"
+                <form method="POST" action="{{ route('user.saran.store') }}" class="space-y-3"
                     enctype="multipart/form-data" x-data="saranForm()">
                     @csrf
                     <label for="saran" class="text-sm font-medium text-slate-700">Kirim saran baru</label>

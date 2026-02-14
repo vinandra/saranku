@@ -21,4 +21,10 @@ class Departemen extends Model
     {
         return $this->hasMany(Saran::class);
     }
+
+    public const FASILITAS = 1;
+    public const AKADEMIK = 2;
+    public const TU = 3;
+    public const KEMAHASISWAAN = 4;
+    public const KEUANGAN = 5;
 }

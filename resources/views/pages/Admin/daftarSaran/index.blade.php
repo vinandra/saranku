@@ -35,14 +35,15 @@
                                     ({{ $item->user?->email ?? '-' }})
                                 </span>
                                 <span>·</span>
-                                <span>Label: {{ $item->label ?? '-' }}</span>
+                                <span>Label: {{ $item->klasifikasiTerbaru?->label ?? '-' }}</span>
                                 <span>·</span>
-                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                 <span>·</span>
-                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                                <span>Sentimen: {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
                                 @if ($item->photo_proof)
                                     <span>·</span>
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                                    <span
+                                        class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
                                         <i data-lucide="image" class="h-3 w-3"></i>
                                         Ada foto
                                     </span>
@@ -62,7 +63,8 @@
 
                                 <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
                                     <div class="absolute inset-0 bg-slate-900/40" @click="open = false"></div>
-                                    <div class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
+                                    <div
+                                        class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
                                         <div class="flex items-center justify-between">
                                             <h2 class="text-lg font-semibold text-slate-900">Detail Saran</h2>
                                             <button type="button" @click="open = false"
@@ -78,18 +80,20 @@
                                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                                                 <span>Status: {{ $statusLabels[$item->status] ?? $item->status }}</span>
                                                 <span>·</span>
-                                                <span>Label: {{ $item->label ?? '-' }}</span>
+                                                <span>Label: {{ $item->klasifikasiTerbaru?->label ?? '-' }}</span>
                                                 <span>·</span>
-                                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                                <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                                 <span>·</span>
-                                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                                                <span>Sentimen:
+                                                    {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
                                             </div>
                                             @if ($item->photo_proof)
                                                 <div>
                                                     <p class="text-xs font-medium text-slate-500">Bukti foto</p>
-                                                    <div class="mt-2 overflow-hidden rounded-xl border border-slate-200">
-                                                        <img src="{{ asset('storage/' . $item->photo_proof) }}" alt="Foto bukti"
-                                                            class="h-56 w-full object-cover">
+                                                    <div
+                                                        class="mt-2 overflow-hidden rounded-xl border border-slate-200">
+                                                        <img src="{{ asset('storage/' . $item->photo_proof) }}"
+                                                            alt="Foto bukti" class="h-56 w-full object-cover">
                                                     </div>
                                                 </div>
                                             @endif
@@ -117,7 +121,8 @@
                     </div>
                 </div>
             @empty
-                <div class="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+                <div
+                    class="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
                     Belum ada saran masuk.
                 </div>
             @endforelse

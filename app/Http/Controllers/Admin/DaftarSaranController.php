@@ -12,10 +12,11 @@ class DaftarSaranController extends Controller
     public function index()
     {
         $saran = Saran::query()
+            ->with(['user', 'departemen', 'klasifikasiTerbaru'])
             ->orderByDesc('created_at')
             ->paginate(10);
 
-        return view('pages.Admin.daftarSaran.index', compact('saran'));
+        return view('pages.admin.daftarSaran.index', compact('saran'));
     }
 
     public function update(Request $request, Saran $daftarSaran)

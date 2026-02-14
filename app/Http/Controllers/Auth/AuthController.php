@@ -64,7 +64,7 @@ class AuthController extends Controller
     public function showRegister()
     {
         if (Auth::check()) {
-            return redirect()->route('mahasiswa.dashboard');
+            return back();
         }
 
         return view('auth.register');
@@ -79,7 +79,7 @@ class AuthController extends Controller
             $validated = $request->validate([
                 'nama' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-                'nim' => ['required', 'string', 'max:20', 'unique:mahasiswas,nim'],
+                'nim' => ['required', 'string', 'max:20', 'unique:mahasiswa,nim'],
                 'fakultas' => ['required', 'string', 'max:10'],
                 'prodi' => ['required', 'string', 'max:100'],
                 'status_mahasiswa' => ['required', 'in:aktif,cuti,lulus,dropout'],
@@ -94,12 +94,12 @@ class AuthController extends Controller
 
         $user = DB::transaction(function () use ($validated) {
             $user = User::create([
+                'role_id' => Role::ROLE_USER,
                 'nama' => $validated['nama'],
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
                 'jenis_kelamin' => $validated['jenis_kelamin'],
                 'tanggal_lahir' => $validated['tanggal_lahir'],
-                'role' => 'mahasiswa',
             ]);
 
             $user->mahasiswa()->create([
@@ -116,7 +116,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         flash()->success('Registrasi berhasil. Selamat datang!');
-        return redirect()->route('mahasiswa.dashboard');
+        return redirect()->route('user.dashboard');
     }
 
     public function logout(){

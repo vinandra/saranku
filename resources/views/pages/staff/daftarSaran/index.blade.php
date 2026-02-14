@@ -1,15 +1,5 @@
 <x-layouts.app title="Daftar Saran">
     @php
-        $staffType = optional(auth()->user()->staff)->jenis_staff;
-        $routePrefixMap = [
-            'fasilitas' => 'fasilitas',
-            'akademik' => 'akademik',
-            'tu' => 'tu',
-            'kemahasiswaan' => 'kemahasiswaan',
-            'keuangan' => 'keuangan',
-            'umum' => 'fasilitas',
-        ];
-        $routePrefix = $routePrefixMap[$staffType] ?? 'fasilitas';
         $statusLabels = [
             'new' => 'Baru',
             'processing' => 'Diproses',
@@ -45,9 +35,11 @@
                                     ({{ $item->user?->email ?? '-' }})
                                 </span>
                                 <span>·</span>
-                                <span>Label: {{ $item->label ?? '-' }}</span>
-                                <span>·</span>
-                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                @if ($item->klasifikasiTerbaru)
+                                    <span>Label: {{ $item->klasifikasiTerbaru->label ?? '-' }}</span>
+                                    <span>·</span>
+                                @endif
+                                <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                 <span>·</span>
                                 <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
                                 @if ($item->photo_proof)
@@ -87,10 +79,12 @@
                                             </div>
                                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                                                 <span>Status: {{ $statusLabels[$item->status] ?? $item->status }}</span>
+                                                @if ($item->klasifikasiTerbaru)
+                                                    <span>·</span>
+                                                    <span>Label: {{ $item->klasifikasiTerbaru->label ?? '-' }}</span>
+                                                @endif
                                                 <span>·</span>
-                                                <span>Label: {{ $item->label ?? '-' }}</span>
-                                                <span>·</span>
-                                                <span>Departemen: {{ $item->departemen ?? '-' }}</span>
+                                                <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                                 <span>·</span>
                                                 <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
                                             </div>
@@ -108,7 +102,7 @@
                                 </div>
                             </div>
 
-                            <form method="POST" action="{{ route($routePrefix . '.daftarSaran.update', $item) }}"
+                            <form method="POST" action="{{ route('staff.daftarSaran.update', $item) }}"
                                 x-data="{ saving: false }" @submit="saving = true">
                                 @csrf
                                 @method('PUT')

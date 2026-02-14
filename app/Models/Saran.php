@@ -13,13 +13,9 @@ class Saran extends Model
         'departemen_id',
         'content',
         'status',
-        'label',
-        'svm_score',
-        'sentimen',
-        'sub_label',
-        'subsub_label',
-        'api_id',
+        'response_text',
         'photo_proof',
+        'response_photo',
     ];
 
     public function user()
@@ -35,6 +31,11 @@ class Saran extends Model
     public function klasifikasi()
     {
         return $this->hasMany(Klasifikasi::class);
+    }
+
+    public function klasifikasiTerbaru()
+    {
+        return $this->hasOne(Klasifikasi::class)->latestOfMany();
     }
 
     public function getStatusLabelAttribute()
