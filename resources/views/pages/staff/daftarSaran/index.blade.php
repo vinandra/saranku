@@ -41,7 +41,7 @@
                                 @endif
                                 <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                 <span>·</span>
-                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                                <span>Sentimen: {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
                                 @if ($item->photo_proof)
                                     <span>·</span>
                                     <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
@@ -86,7 +86,7 @@
                                                 <span>·</span>
                                                 <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
                                                 <span>·</span>
-                                                <span>Sentimen: {{ $item->sentimen ?? '-' }}</span>
+                                                <span>Sentimen: {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
                                             </div>
                                             @if ($item->photo_proof)
                                                 <div>

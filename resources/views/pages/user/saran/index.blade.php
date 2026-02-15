@@ -85,8 +85,7 @@
                                 class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
                                 <i data-lucide="pencil" class="h-4 w-4"></i>
                             </button>
-                            <form method="POST"
-                                action="{{ route('user.saran.destroy', $item->id) }}"
+                            <form method="POST" action="{{ route('user.saran.destroy', $item->id) }}"
                                 onsubmit="return confirm('Hapus saran ini?')">
                                 @csrf
                                 @method('DELETE')
@@ -140,7 +139,8 @@
 
                                             <span @class([
                                                 'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1',
-                                                'bg-emerald-50 text-emerald-700 ring-emerald-100' => $sentimen === 'positif',
+                                                'bg-emerald-50 text-emerald-700 ring-emerald-100' =>
+                                                    $sentimen === 'positif',
                                                 'bg-rose-50 text-rose-700 ring-rose-100' => $sentimen === 'negatif',
                                                 'bg-slate-50 text-slate-600 ring-slate-200' => !$sentimen,
                                             ])>
@@ -158,12 +158,13 @@
                                         <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
                                             <span class="inline-flex items-center gap-1">
                                                 <i data-lucide="calendar-clock" class="h-3 w-3"></i>
-                                                {{ $item->created_at?->format('d M Y, H:i') ?? '-' }}
+                                                {{ $item->updated_at?->format('d M Y, H:i') ?? '-' }}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <div class="grid gap-6 px-5 py-5 text-sm text-slate-700 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)]">
+                                    <div
+                                        class="grid gap-6 px-5 py-5 text-sm text-slate-700 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)]">
                                         <div class="space-y-4">
                                             <div>
                                                 <p
@@ -232,7 +233,8 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">
+                                    <div
+                                        class="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">
                                         <button type="button" @click="closeDetailModal()"
                                             class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">
                                             Tutup
@@ -242,7 +244,8 @@
                             </div>
 
                             <!-- Edit Modal -->
-                            <div x-show="isEditOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
+                            <div x-show="isEditOpen" x-cloak
+                                class="fixed inset-0 z-50 flex items-center justify-center">
                                 <div class="absolute inset-0 bg-slate-900/40" @click="closeEditModal()"></div>
                                 <div class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
                                     <div class="flex items-center justify-between">
@@ -253,8 +256,7 @@
                                         </button>
                                     </div>
 
-                                    <form method="POST"
-                                        action="{{ route('user.saran.update', $item->id) }}"
+                                    <form method="POST" action="{{ route('user.saran.update', $item->id) }}"
                                         class="mt-4 space-y-4" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
@@ -292,8 +294,9 @@
                                                             <svg class="h-5 w-5 animate-spin text-slate-400"
                                                                 xmlns="http://www.w3.org/2000/svg" fill="none"
                                                                 viewBox="0 0 24 24">
-                                                                <circle class="opacity-25" cx="12" cy="12"
-                                                                    r="10" stroke="currentColor" stroke-width="4">
+                                                                <circle class="opacity-25" cx="12"
+                                                                    cy="12" r="10" stroke="currentColor"
+                                                                    stroke-width="4">
                                                                 </circle>
                                                                 <path class="opacity-75" fill="currentColor"
                                                                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
