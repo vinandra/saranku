@@ -25,8 +25,8 @@
         <nav class="mt-10 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
             <x-sidebar-link href="{{ route('staff.dashboard') }}" icon="layout-dashboard"
                 active="{{ request()->is('staff/dashboard') }}">Dashboard</x-sidebar-link>
-            <x-sidebar-link href="{{ route('staff.daftarSaran.index') }}" icon="ListChecks"
-                active="{{ request()->is('staff/daftarSaran*') }}">Daftar Saran</x-sidebar-link>
+            <x-sidebar-link href="{{ route('staff.kelolaSaran.index') }}" icon="ListChecks"
+                active="{{ request()->is('staff/kelolaSaran*') }}">Daftar Saran</x-sidebar-link>
         </nav>
     @endif
 

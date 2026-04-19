@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\User\SaranController;
-use App\Http\Controllers\Staff\DaftarSaranController as StaffDaftarSaranController;
-use App\Http\Controllers\Admin\DaftarSaranController as AdminDaftarSaranController;
+use App\Http\Controllers\Admin\DaftarSaranController;
+use App\Http\Controllers\Staff\KelolaSaranController;
 use App\Http\Controllers\User\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -23,18 +23,20 @@ Route::middleware(['auth', 'role:Role::ROLE_ADMIN'])
         Route::get('/dashboard', function (){
             return view('pages.admin.dashboard');
         })->name('dashboard');
-        Route::resource('daftarSaran', AdminDaftarSaranController::class);
+        Route::resource('daftarSaran', DaftarSaranController::class);
     });
 
 Route::middleware(['auth', 'role:Role::ROLE_STAFF'])
-        ->prefix('staff')
-        ->as('staff.')
-        ->group(function () {
-            Route::get('/dashboard', function () {
-                return view('pages.staff.dashboard');
-            })->name('dashboard');
-            Route::resource('daftarSaran', StaffDaftarSaranController::class);
-        });
+    ->prefix('staff')
+    ->as('staff.')
+    ->group(function () {
+        Route::get('/dashboard', function () {
+            return view('pages.staff.dashboard');
+        })->name('dashboard');
+        Route::get('kelolaSaran', [KelolaSaranController::class, 'index'])->name('kelolaSaran.index');
+        Route::get('kelolaSaran/{saran}', [KelolaSaranController::class, 'show'])->name('kelolaSaran.show');
+        Route::put('kelolaSaran/{saran}', [KelolaSaranController::class, 'update'])->name('kelolaSaran.update');
+    });
     
 Route::middleware(['auth', 'role:Role::ROLE_USER'])
     ->prefix('user')

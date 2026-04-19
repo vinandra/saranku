@@ -17,7 +17,7 @@
             <i data-lucide="x" class="h-5 w-5"></i>
         </button>
     </div>
-    @if (auth()->check() && auth()->user()->role === 'admin')
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_ADMIN)
         <nav class="mt-8 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
             <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('admin/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
                 href="{{ route('admin.dashboard') }}">
@@ -34,36 +34,36 @@
         </nav>
     @endif
 
-    @if (auth()->check() && auth()->user()->role === 'mahasiswa')
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_STAFF)
         <nav class="mt-8 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('mahasiswa/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                href="{{ route('mahasiswa.dashboard') }}">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('staff/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route('staff.dashboard') }}">
                 <i data-lucide="layout-dashboard"
-                    class="h-4 w-4 {{ request()->is('mahasiswa/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
+                    class="h-4 w-4 {{ request()->is('staff/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 Dashboard
             </a>
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('mahasiswa/saran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                href="{{ route('mahasiswa.saran.index') }}">
-                <i data-lucide="pencil-line"
-                    class="h-4 w-4 {{ request()->is('mahasiswa/saran*') ? 'text-white' : 'text-slate-500' }}"></i>
-                Saran
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('staff/kelolaSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route('staff.kelolaSaran.index') }}">
+                <i data-lucide="ListChecks"
+                    class="h-4 w-4 {{ request()->is('staff/kelolaSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                Daftar Saran
             </a>
         </nav>
     @endif
 
-    @if (auth()->check() && auth()->user()->role === 'staff')
+    @if (auth()->check() && auth()->user()->role_id === \App\Models\Role::ROLE_USER)
         <nav class="mt-8 flex-1 space-y-2 overflow-y-auto pr-1 text-sm font-medium pb-28">
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.dashboard') }}">
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('user/dashboard') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route('user.dashboard') }}">
                 <i data-lucide="layout-dashboard"
-                    class="h-4 w-4 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
+                    class="h-4 w-4 {{ request()->is('user/dashboard') ? 'text-white' : 'text-slate-500' }}"></i>
                 Dashboard
             </a>
-            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/daftarSaran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
-                href="{{ route(optional(auth()->user()->staff)->jenis_staff . '.daftarSaran.index') }}">
-                <i data-lucide="ListChecks"
-                    class="h-4 w-4 {{ request()->is(optional(auth()->user()->staff)->jenis_staff . '/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
-                Daftar Saran
+            <a class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->is('user/saran*') ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100' }}"
+                href="{{ route('user.saran.index') }}">
+                <i data-lucide="pencil-line"
+                    class="h-4 w-4 {{ request()->is('user/saran*') ? 'text-white' : 'text-slate-500' }}"></i>
+                Saran
             </a>
         </nav>
     @endif
