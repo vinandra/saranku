@@ -13,8 +13,14 @@ Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.perform');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.perform');
+Route::get('/register-staff', [AuthController::class, 'showRegisterStaff'])->name('register.staff');
+Route::post('/register-staff', [AuthController::class, 'registerStaff'])->name('register.staff.perform');
+Route::get('/register-wali', [AuthController::class, 'showRegisterWali'])->name('register.wali');
+Route::get('/register-tamu', [AuthController::class, 'showRegisterTamu'])->name('register.tamu');
+Route::post('/register-tamu', [AuthController::class, 'registerTamu'])->name('register.tamu.perform');
 
 Route::middleware(['auth', 'role:Role::ROLE_ADMIN'])
     ->prefix('admin')

@@ -1,6 +1,5 @@
 <x-layouts.auth title="Register" class="py-12 px-4 sm:px-6 lg:px-8">
     <div class="w-full max-w-[600px] space-y-8">
-
         <!-- Header Section -->
         <div class="text-center">
             <!-- Logo Icon -->
@@ -11,14 +10,16 @@
 
             <!-- Heading -->
             <h2 class="text-2xl font-semibold tracking-tight text-slate-900">
-                Create an account
+                Buat Akun Mahasiswa
             </h2>
 
             <!-- Subtitle -->
             <p class="mt-2 text-sm text-slate-500">
-                Enter your details below to create your account
+                Masukkan detail di bawah untuk membuat akun mahasiswa
             </p>
         </div>
+
+        @include('components.aut-navbar-link')
 
         <!-- Form Section -->
         <div class="rounded-2xl" x-data="signupForm()">
@@ -142,19 +143,12 @@
                         Date of Birth
                     </label>
                     <div class="relative">
-                        <input
-                            id="tanggal_lahir"
-                            name="tanggal_lahir"
-                            type="date"
+                        <input id="tanggal_lahir" name="tanggal_lahir" type="date"
                             x-model="formData.tanggal_lahir"
-                            class="block w-full rounded-md border border-slate-200 bg-white py-2.5 pl-3 pr-10 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-200 sm:text-sm sm:leading-6 transition-colors outline-none"
-                        >
-                        <button
-                            type="button"
+                            class="block w-full rounded-md border border-slate-200 bg-white py-2.5 pl-3 pr-10 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-200 sm:text-sm sm:leading-6 transition-colors outline-none">
+                        <button type="button"
                             class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 focus:outline-none"
-                            onclick="document.getElementById('tanggal_lahir')?.showPicker?.()"
-                            tabindex="-1"
-                        >
+                            onclick="document.getElementById('tanggal_lahir')?.showPicker?.()" tabindex="-1">
                             <i data-lucide="calendar" class="h-4 w-4"></i>
                         </button>
                     </div>
@@ -289,7 +283,7 @@
                 <div class="sm:col-span-2 mt-4">
                     <button type="submit" :disabled="isLoading || !passwordsMatch"
                         class="flex w-full justify-center rounded-md bg-slate-900 px-3 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-70 disabled:cursor-not-allowed transition-all">
-                        <span x-show="!isLoading">Create account</span>
+                        <span x-show="!isLoading">Buat Akun</span>
                         <div x-show="isLoading" x-cloak class="flex items-center">
                             <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24">
@@ -299,17 +293,16 @@
                                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
                                 </path>
                             </svg>
-                            Creating account...
+                            Membuat akun...
                         </div>
                     </button>
                 </div>
             </form>
 
             <p class="mt-8 text-center text-sm text-slate-500">
-                Already have an account?
+                Sudah punya akun?
                 <a href="{{ route('login') }}"
-                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Log
-                    in</a>
+                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Masuk</a>
             </p>
         </div>
     </div>

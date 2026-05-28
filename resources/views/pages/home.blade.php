@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/svg-image.svg') }}">
+    <title>Beranda SaranKu</title>
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
 </head>
 
@@ -40,11 +41,13 @@
                     <div class="mx-auto max-w-xl text-center space-y-3">
                         <span
                             class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-slate-500">
-                            Saran Mahasiswa
+                            Universitas Dian Nuswantoro
                         </span>
-                        <h1 class="text-2xl font-semibold text-slate-900 sm:text-3xl">Welcome saran mahasiswa</h1>
+                        <h1 class="text-2xl font-semibold text-slate-900 sm:text-3xl">saran seluruh sivitas
+                            akademika</h1>
                         <p class="text-sm text-slate-500">
-                            Tulis saran kalian. Lakukan login jika ingin mendapatkan fitur lengkap yang diperlukan untuk
+                            Tulis saran atau keluhan kalian. Lakukan login jika ingin mendapatkan fitur lengkap yang
+                            diperlukan untuk
                             tracking proses saran.
                         </p>
                     </div>

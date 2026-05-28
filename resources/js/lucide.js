@@ -6,6 +6,7 @@ import {
     PencilLine,
     ListChecks,
     ArrowRight,
+    ArrowLeft,
     ImagePlus,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
@@ -18,6 +19,7 @@ function renderLucide() {
             PencilLine,
             ListChecks,
             ArrowRight,
+            ArrowLeft,
             ImagePlus,
         },
     });

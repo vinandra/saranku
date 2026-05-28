@@ -34,7 +34,12 @@
 </head>
 
 <body
-    {{ $attributes->class('min-h-screen antialiased bg-slate-50 text-slate-900 flex items-start sm:items-center justify-center overflow-y-auto') }}>
+    {{ $attributes->class('relative min-h-screen antialiased bg-slate-50 text-slate-900 flex items-start sm:items-center justify-center overflow-y-auto') }}>
+    <a href="{{ route('home') }}"
+        class="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        Beranda
+    </a>
     {{ $slot }}
     {!! app('flasher')->render() !!}
 </body>

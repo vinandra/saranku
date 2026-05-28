@@ -1,7 +1,5 @@
 <x-layouts.auth title="Login">
-
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 w-full max-w-[400px]">
-
         <div class="sm:mx-auto sm:w-full sm:max-w-sm text-center mb-8">
             <!-- Logo Icon -->
             <div class="flex justify-center mb-6">
@@ -11,12 +9,12 @@
 
             <!-- Heading -->
             <h2 class="text-2xl font-semibold tracking-tight text-slate-900">
-                Log in to your account
+                masuk ke akun anda
             </h2>
 
             <!-- Subtitle -->
             <p class="mt-2 text-sm text-slate-500">
-                Enter your email and password below to log in
+                Masukkan email dan password di bawah untuk masuk ke akun anda
             </p>
         </div>
 
@@ -26,14 +24,13 @@
                     {{ $errors->first() }}
                 </div>
             @endif
-            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4"
-                @submit="submit($event)">
+            <form action="{{ route('login.perform') }}" method="POST" class="space-y-4" @submit="submit($event)">
                 @csrf
                 <!-- Email Input -->
                 <div>
-                    <label id="email" for="email" class="sr-only">Email address</label>
+                    <label id="email" for="email" class="sr-only">Email</label>
                     <!-- Hidden label for accessibility/design match -->
-                    <p class="block text-sm font-medium leading-6 text-slate-700 mb-2">Email address</p>
+                    <p class="block text-sm font-medium leading-6 text-slate-700 mb-2">Email</p>
                     <div class="relative">
                         <input id="email" name="email" type="email" autocomplete="email"
                             placeholder="m@example.com" x-model="email" @blur="touched.email = true"
@@ -81,21 +78,22 @@
                             </span>
                         </button>
                     </div>
-                    <p x-show="showPasswordError" x-cloak class="mt-1 text-xs text-red-500">Password is required.</p>
+                    <p x-show="showPasswordError" x-cloak class="mt-1 text-xs text-red-500">Password tidak boleh kosong.
+                    </p>
                 </div>
 
                 <!-- Remember Me -->
                 <div class="flex items-center">
                     <input id="remember" name="remember" type="checkbox"
                         class="h-4 w-4 rounded border-slate-300 bg-white text-slate-900 focus:ring-offset-white focus:ring-slate-900 accent-slate-900">
-                    <label for="remember" class="ml-2 block text-sm text-slate-700">Remember me</label>
+                    <label for="remember" class="ml-2 block text-sm text-slate-700">Ingat saya</label>
                 </div>
 
                 <!-- Login Button -->
                 <div>
                     <button type="submit" :disabled="isLoading"
                         class="flex w-full justify-center rounded-md bg-slate-900 px-3 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-70 disabled:cursor-not-allowed transition-all mt-6">
-                        <span x-show="!isLoading">Log in</span>
+                        <span x-show="!isLoading">Masuk</span>
                         <div x-show="isLoading" x-cloak class="flex items-center">
                             <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24">
@@ -105,17 +103,17 @@
                                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
                                 </path>
                             </svg>
-                            Signing in...
+                            Masuk...
                         </div>
                     </button>
                 </div>
             </form>
 
             <p class="mt-8 text-center text-sm text-slate-500">
-                Don't have an account?
+                Belum punya akun?
                 <a href="{{ route('register') }}"
-                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Sign
-                    up</a>
+                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Daftar
+                </a>
             </p>
         </div>
     </div>
@@ -138,7 +136,7 @@
 
                 get emailErrorMessage() {
                     if (this.email === '') return 'Email is required.';
-                    if (!this.validateEmail(this.email)) return 'Please enter a valid email address.';
+                    if (!this.validateEmail(this.email)) return 'Masukkan email yang valid.';
                     return '';
                 },
 

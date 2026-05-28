@@ -82,7 +82,7 @@ class UserSeeder extends Seeder
                 'id' => 10,
                 'role_id' => 3,
                 'nama'  => 'Orangtua',
-                'email' => 'oarangtua@gmail.com',
+                'email' => 'orangtua@gmail.com',
                 'password' => Hash::make('orangtua'),
             ],
             [
