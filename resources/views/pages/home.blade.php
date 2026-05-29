@@ -1,4 +1,3 @@
-</html>
 <!doctype html>
 <html lang="id">
 
@@ -8,6 +7,11 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/svg-image.svg') }}">
     <title>Beranda SaranKu</title>
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="bg-slate-50 text-slate-900" x-data="guestSaranForm()">
@@ -16,7 +20,7 @@
             <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
                 <div class="flex items-center gap-2 text-slate-900">
                     <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
-                        <i data-lucide="Navigation" class="h-5 w-5"></i>
+                        <i data-lucide="navigation" class="h-5 w-5"></i>
                     </div>
                     <span class="text-sm font-semibold">SaranKu</span>
                 </div>
@@ -73,7 +77,7 @@
                             <span>Saran disimpan sebagai user anonim.</span>
                             <label for="guest-photo"
                                 class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 hover:bg-slate-100">
-                                <i data-lucide="ImagePlus" class="h-4 w-4"></i>
+                                <i data-lucide="image-plus" class="h-4 w-4"></i>
                                 Tambah foto
                             </label>
                             <input id="guest-photo" type="file" name="photo" accept="image/*" class="hidden"
@@ -112,7 +116,7 @@
                                 :disabled="isSubmitting">
                                 <span x-show="!isSubmitting">Kirim saran</span>
                                 <span x-show="isSubmitting" x-cloak>Mengirim...</span>
-                                <i data-lucide="ArrowRight" class="h-4 w-4"></i>
+                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
                             </button>
                         </div>
                     </form>
@@ -141,8 +145,7 @@
         </div>
     </div>
 
-    <div x-show="isSubmitting" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40"
-        x-data="guestSaranForm()">
+    <div x-show="isSubmitting" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40">
     </div>
 
     <script>
@@ -194,6 +197,13 @@
             }
         }
     </script>
+    <script>
+        document.addEventListener('alpine:initialized', () => {
+            if (typeof window.renderLucide === 'function') {
+                window.renderLucide();
+            }
+        });
+    </script>
 </body>
 
-</html
+</html>

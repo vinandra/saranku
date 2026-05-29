@@ -8,6 +8,8 @@ import {
     ArrowRight,
     ArrowLeft,
     ImagePlus,
+    PanelRightClose,
+    PanelRightOpen,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
@@ -21,6 +23,8 @@ function renderLucide() {
             ArrowRight,
             ArrowLeft,
             ImagePlus,
+            PanelRightClose,
+            PanelRightOpen,
         },
     });
 }

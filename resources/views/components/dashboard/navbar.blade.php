@@ -10,17 +10,16 @@
                 <button
                     class="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500"
                     @click="sidebarCollapsed = !sidebarCollapsed">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="h-4 w-4 transition"
-                        :class="sidebarCollapsed ? 'rotate-180' : ''">
-                        <path d="m11 17-5-5 5-5"></path>
-                        <path d="m18 17-5-5 5-5"></path>
-                    </svg>
+                    <span x-show="!sidebarCollapsed">
+                        <i data-lucide="panel-right-close" class="h-4 w-4"></i>
+                    </span>
+                    <span x-show="sidebarCollapsed">
+                        <i data-lucide="panel-right-open" class="h-4 w-4"></i>
+                    </span>
                 </button>
                 <div>
                     <p class="text-xs text-slate-500">Dashboard</p>
-                    <h1 class="text-lg font-semibold">Overview</h1>
+                    <h1 class="text-lg font-semibold">{{ $title }}</h1>
                 </div>
             </div>
         </div>

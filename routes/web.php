@@ -6,6 +6,7 @@ use App\Http\Controllers\User\SaranController;
 use App\Http\Controllers\Admin\DaftarSaranController;
 use App\Http\Controllers\Staff\KelolaSaranController;
 use App\Http\Controllers\User\HomeController;
+use App\Http\Controllers\OverviewController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.saran.store');
@@ -26,9 +27,7 @@ Route::middleware(['auth', 'role:Role::ROLE_ADMIN'])
     ->prefix('admin')
     ->as('admin.')
     ->group(function () {
-        Route::get('/dashboard', function (){
-            return view('pages.admin.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [OverviewController::class, 'admin'])->name('dashboard');
         Route::resource('daftarSaran', DaftarSaranController::class);
     });
 
@@ -36,9 +35,7 @@ Route::middleware(['auth', 'role:Role::ROLE_STAFF'])
     ->prefix('staff')
     ->as('staff.')
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('pages.staff.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [OverviewController::class, 'staff'])->name('dashboard');
         Route::get('kelolaSaran', [KelolaSaranController::class, 'index'])->name('kelolaSaran.index');
         Route::get('kelolaSaran/{saran}', [KelolaSaranController::class, 'show'])->name('kelolaSaran.show');
         Route::put('kelolaSaran/{saran}', [KelolaSaranController::class, 'update'])->name('kelolaSaran.update');
@@ -48,9 +45,7 @@ Route::middleware(['auth', 'role:Role::ROLE_USER'])
     ->prefix('user')
     ->as('user.')
     ->group(function () {
-        Route::get('/dashboard', function() {
-            return view('pages.user.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [OverviewController::class, 'user'])->name('dashboard');
         Route::resource('saran', SaranController::class);
     });
 
