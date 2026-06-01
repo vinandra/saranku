@@ -17,6 +17,43 @@
             font-family: 'Inter', sans-serif;
         }
 
+        /* Fallback kritis jika Tailwind/Vite gagal dimuat saat production */
+        .auth-beranda-link {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.875rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+            text-decoration: none;
+        }
+
+        .auth-beranda-link:hover {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .auth-page-center {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 3.5rem 1rem 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .auth-page-center {
+                align-items: center;
+                padding-top: 2rem;
+            }
+        }
+
         input:-webkit-autofill,
         input:-webkit-autofill:hover,
         input:-webkit-autofill:focus,
@@ -34,14 +71,22 @@
     </style>
 </head>
 
-<body
-    {{ $attributes->class('relative min-h-screen antialiased bg-slate-50 text-slate-900 flex items-start sm:items-center justify-center overflow-y-auto') }}>
+<body {{ $attributes->class('relative min-h-screen antialiased bg-slate-50 text-slate-900 overflow-y-auto') }}>
     <a href="{{ route('home') }}"
-        class="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        class="auth-beranda-link absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"
+            aria-hidden="true">
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+        </svg>
         Beranda
     </a>
-    {{ $slot }}
+
+    <div class="auth-page-center flex w-full items-start justify-center sm:items-center">
+        {{ $slot }}
+    </div>
+
     {!! app('flasher')->render() !!}
 
     <script>
