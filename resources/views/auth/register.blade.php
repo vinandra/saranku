@@ -5,7 +5,7 @@
             <!-- Logo Icon -->
             <div class="flex justify-center mb-6">
                 <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
-                    class="h-12 w-12 object-contain">
+                    class="h-20 w-20 object-contain">
             </div>
 
             <!-- Heading -->
@@ -309,7 +309,7 @@
 
     <script>
         // Init Lucide icons
-        lucide.createIcons();
+        window.renderLucide?.();
 
         function signupForm() {
             return {

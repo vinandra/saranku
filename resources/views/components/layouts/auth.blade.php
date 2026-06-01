@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/svg-image.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo.png') }}">
     <title>{{ $title ?? 'Login' }}</title>
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
 
@@ -43,6 +43,11 @@
     </a>
     {{ $slot }}
     {!! app('flasher')->render() !!}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => window.renderLucide?.());
+        document.addEventListener('alpine:initialized', () => window.renderLucide?.());
+    </script>
 </body>
 
 </html>

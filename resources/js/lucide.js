@@ -10,6 +10,7 @@ import {
     ImagePlus,
     PanelRightClose,
     PanelRightOpen,
+    Calendar,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
@@ -25,6 +26,7 @@ function renderLucide() {
             ImagePlus,
             PanelRightClose,
             PanelRightOpen,
+            Calendar,
         },
     });
 }
