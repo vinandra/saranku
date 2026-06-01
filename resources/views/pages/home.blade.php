@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/svg-image.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo.png') }}">
     <title>Beranda SaranKu</title>
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
     <style>
@@ -19,9 +19,8 @@
         <header class="border-b border-slate-100 bg-white">
             <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
                 <div class="flex items-center gap-2 text-slate-900">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
-                        <i data-lucide="navigation" class="h-5 w-5"></i>
-                    </div>
+                    <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                        class="h-9 w-9 shrink-0 object-contain">
                     <span class="text-sm font-semibold">SaranKu</span>
                 </div>
                 <nav class="hidden items-center gap-6 text-sm text-slate-500 md:flex">

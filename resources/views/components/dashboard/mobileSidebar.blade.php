@@ -4,9 +4,8 @@
     @click.away="sidebarOpen = false">
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
-                <i data-lucide="Navigation" class="h-5 w-5"></i>
-            </div>
+            <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                class="h-10 w-10 shrink-0 object-contain">
             <div>
                 <p class="text-sm text-slate-500">Saranku</p>
                 <p class="text-base font-semibold">Platform</p>

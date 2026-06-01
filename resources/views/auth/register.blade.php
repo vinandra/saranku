@@ -4,8 +4,8 @@
         <div class="text-center">
             <!-- Logo Icon -->
             <div class="flex justify-center mb-6">
-                <i data-lucide="navigation" class="h-8 w-8 text-slate-900 transform rotate-45"
-                    style="transform: rotate(45deg);"></i>
+                <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                    class="h-12 w-12 object-contain">
             </div>
 
             <!-- Heading -->
