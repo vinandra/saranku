@@ -12,6 +12,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.saran.store');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/login/suggest-names', [AuthController::class, 'suggestNames'])->name('login.suggest-names');
 Route::post('/login', [AuthController::class, 'login'])->name('login.perform');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 

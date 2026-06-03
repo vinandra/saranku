@@ -19,7 +19,7 @@ class MahasiswaSeeder extends Seeder
             'nim' => 'A11.2222.00000',
             'fakultas' => 'FIK',
             'prodi' => 'Teknik Informatika s1',
-            'status_mahasiswa' => 'aktif',
+            'status_mahasiswa' => 'Aktif',
         ]);
     }
 }

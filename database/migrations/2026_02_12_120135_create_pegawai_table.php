@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('departemen_id')->nullable()->constrained('departemen')->nullOnDelete();
-            $table->string('nip', 30)->unique();
-            $table->enum('jenis_pegawai', ['staff', 'dosen'])->default('staff');
+            $table->string('nip', 35)->unique();
+            $table->enum('jenis_pegawai', ['staff', 'dosen'])->nullable();
             $table->timestamps();
         });
     }

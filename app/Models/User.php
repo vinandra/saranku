@@ -21,6 +21,7 @@ class User extends Authenticatable
         'role_id',
         'nama',
         'email',
+        'email2',
         'password',
         'jenis_kelamin',
         'tanggal_lahir',

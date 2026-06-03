@@ -23,42 +23,89 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    public function suggestNames(Request $request)
+    {
+        $validated = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'tipe' => ['required', 'in:mahasiswa,pegawai'],
+        ]);
+
+        $query = trim($validated['q'] ?? '');
+        if (mb_strlen($query) < 2) {
+            return response()->json([]);
+        }
+
+        $users = User::query()
+            ->select('nama')
+            ->when($validated['tipe'] === 'mahasiswa', fn ($builder) => $builder->whereHas('mahasiswa'))
+            ->when($validated['tipe'] === 'pegawai', fn ($builder) => $builder->whereHas('pegawai'))
+            ->where('nama', 'like', '%'.$query.'%')
+            ->orderBy('nama')
+            ->limit(10)
+            ->pluck('nama')
+            ->unique()
+            ->values();
+
+        return response()->json($users);
+    }
+
     public function login(Request $request)
     {
         if (Auth::check()) {
             return back();
         }
 
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+        $validated = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:100'],
+            'tipe' => ['required', 'in:mahasiswa,pegawai'],
         ], [
+            'nama.required' => 'Nama tidak boleh kosong',
             'email.required' => 'Email tidak boleh kosong',
             'email.email' => 'Format email tidak valid',
-            'password.required' => 'Password tidak boleh kosong',
+            'tipe.required' => 'Pilih tipe akun (Mahasiswa atau Pegawai)',
+            'tipe.in' => 'Tipe akun tidak valid',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+        $nama = trim($validated['nama']);
+        $email = strtolower(trim($validated['email']));
 
-            $user = Auth::user();
-            if ($user->role_id === Role::ROLE_ADMIN) {
-                return redirect()->route('admin.dashboard');
-            }
+        $userQuery = User::query()
+            ->whereRaw('LOWER(nama) = ?', [mb_strtolower($nama)])
+            ->where(function ($builder) use ($email) {
+                $builder->whereRaw('LOWER(email) = ?', [$email])
+                    ->orWhereRaw('LOWER(email2) = ?', [$email]);
+            });
 
-            if ($user->role_id === Role::ROLE_STAFF) {
-                return redirect()->route('staff.dashboard');
-            }
-
-            if ($user->role_id === Role::ROLE_USER) {
-            return redirect()->route('user.dashboard');
-            }
-
-            abort(403, 'Unauthorized');
+        if ($validated['tipe'] === 'mahasiswa') {
+            $userQuery->whereHas('mahasiswa');
+        } else {
+            $userQuery->whereHas('pegawai');
         }
 
-        flash()->error('Email atau Password Salah !');
-        return back()->withInput($request->only('email'));
+        $user = $userQuery->first();
+
+        if (! $user) {
+            flash()->error('Nama, email, atau tipe akun tidak sesuai.');
+            return back()->withInput($request->only('nama', 'email', 'tipe'));
+        }
+
+        Auth::login($user, $request->boolean('remember'));
+        $request->session()->regenerate();
+
+        if ($user->role_id === Role::ROLE_ADMIN) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->role_id === Role::ROLE_STAFF) {
+            return redirect()->route('staff.dashboard');
+        }
+
+        if ($user->role_id === Role::ROLE_USER) {
+            return redirect()->route('user.dashboard');
+        }
+
+        abort(403, 'Unauthorized');
     }
 
     public function showRegister()

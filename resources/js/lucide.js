@@ -11,6 +11,7 @@ import {
     PanelRightClose,
     PanelRightOpen,
     Calendar,
+    ChevronDown,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
@@ -27,6 +28,7 @@ function renderLucide() {
             PanelRightClose,
             PanelRightOpen,
             Calendar,
+            ChevronDown,
         },
     });
 }

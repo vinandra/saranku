@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('nim', 20)->unique();
-            $table->char('fakultas', 5);
-            $table->string('prodi', 50);
-            $table->enum('status_mahasiswa', ['aktif', 'cuti', 'lulus', 'dropout'])->default('aktif');
+            $table->char('fakultas', 5)->nullable();
+            $table->string('prodi', 50)->nullable();
+            $table->enum('status_mahasiswa', ['Aktif', 'Mangkir', 'Lulus', 'Keluar'])->nullable();
             $table->timestamps();
         });
     }
