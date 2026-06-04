@@ -11,6 +11,11 @@ use App\Http\Controllers\OverviewController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.saran.store');
 
+Route::get('/about', function () {return view('pages.about');})->name('about');
+Route::get('/features', function () {return view('pages.features');})->name('features');
+Route::get('/guide', function () {return view('pages.guide');})->name('guide');
+Route::get('/service', function () {return view('pages.service');})->name('service');
+
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/login/suggest-names', [AuthController::class, 'suggestNames'])->name('login.suggest-names');
 Route::post('/login', [AuthController::class, 'login'])->name('login.perform');
@@ -41,7 +46,7 @@ Route::middleware(['auth', 'role:Role::ROLE_STAFF'])
         Route::get('kelolaSaran/{saran}', [KelolaSaranController::class, 'show'])->name('kelolaSaran.show');
         Route::put('kelolaSaran/{saran}', [KelolaSaranController::class, 'update'])->name('kelolaSaran.update');
     });
-    
+
 Route::middleware(['auth', 'role:Role::ROLE_USER'])
     ->prefix('user')
     ->as('user.')

@@ -3,6 +3,7 @@
 namespace App\Services\Imports;
 
 use App\Models\Mahasiswa;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -68,7 +69,7 @@ class MahasiswaImporter
 
                     try {
                         $user = User::create([
-                            'role_id' => 2,
+                            'role_id' => Role::ROLE_USER,
                             'nama' => Str::limit($nama, 100, ''),
                             'email' => Str::limit($email, 100, ''),
                             'jenis_kelamin' => null,

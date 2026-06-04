@@ -1,34 +1,40 @@
 <x-layouts.home>
-    <main class="mx-auto flex w-full max-w-6xl justify-center px-4 py-16">
-        <div class="w-full max-w-2xl">
-            <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div class="mx-auto max-w-xl text-center space-y-3">
+    <main class="relative mx-auto flex w-full max-w-6xl justify-center px-4 py-16">
+        <div class="relative w-full max-w-2xl">
+            <div
+                class="relative overflow-hidden rounded-3xl border border-[#CCDEFD] bg-white p-6 shadow-sm shadow-[#0F4C92]/5 sm:p-8">
+                <div class="relative z-10 mx-auto max-w-xl space-y-3 text-center">
                     <span
-                        class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-slate-500">
+                        class="inline-flex rounded-full border border-[#CCDEFD] bg-[#CCDEFD]/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-[#0F4C92]">
                         Universitas Dian Nuswantoro
                     </span>
-                    <h1 class="text-2xl font-semibold text-slate-900 sm:text-3xl">saran seluruh sivitas
-                        akademika</h1>
+                    <h1 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"> Fasilitas Saran &
+                        Keluhan Kampus
+                        Seluruh Sivitas Akademika
+                    </h1>
                     <p class="text-sm text-slate-500">
-                        Tulis saran atau keluhan kalian. Lakukan login jika ingin mendapatkan fitur lengkap yang
-                        diperlukan untuk
-                        tracking proses saran.
+                        Sampaikan saran, keluhan, atau laporan Anda dengan mudah dan aman. kami berkomitmen untuk
+                        memproses saran Anda dengan cepat dan transparan.
                     </p>
                 </div>
 
-                <form x-ref="form" method="POST" action="{{ route('guest.saran.store') }}" class="mt-6 space-y-4"
-                    enctype="multipart/form-data" @submit.prevent="handleSubmit()">
+                <form x-ref="form" method="POST" action="{{ route('guest.saran.store') }}"
+                    class="relative z-10 mt-6 space-y-4" enctype="multipart/form-data" @submit.prevent="handleSubmit()">
                     @csrf
-                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-                        <div class="flex items-start gap-3">
+                    <div class="relative overflow-hidden rounded-2xl">
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl border border-[#CCDEFD] bg-[#CCDEFD]/25 bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.10)_0,rgba(15,76,146,0.10)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
+                            aria-hidden="true"></div>
 
-                            <div class="flex-1 space-y-2">
-                                <textarea name="saran" rows="4"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                                    placeholder="Tulis saran Anda di sini..." required>{{ old('saran') }}</textarea>
-                                @error('saran')
-                                    <p class="text-xs text-red-600">{{ $message }}</p>
-                                @enderror
+                        <div class="relative z-10 p-4 sm:p-5">
+                            <div class="flex items-start gap-3">
+                                <div class="flex-1 space-y-2">
+                                    <textarea name="saran" rows="7"
+                                        class="w-full rounded-xl border border-[#CCDEFD] bg-white px-3 py-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-[#0F4C92]/40 focus:outline-none focus:ring-2 focus:ring-[#CCDEFD]"
+                                        placeholder="Tulis saran Anda di sini..." required>{{ old('saran') }}</textarea>
+                                    @error('saran')
+                                        <p class="text-xs text-red-600">{{ $message }}</p>
+                                    @enderror
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -36,7 +42,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
                         <span>Saran disimpan sebagai user anonim.</span>
                         <label for="guest-photo"
-                            class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 hover:bg-slate-100">
+                            class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#CCDEFD] bg-white px-3 py-2 text-xs text-[#0F4C92] hover:bg-[#CCDEFD]/40">
                             <i data-lucide="image-plus" class="h-4 w-4"></i>
                             Tambah foto
                         </label>
@@ -45,33 +51,38 @@
                     </div>
 
                     <div x-show="previewUrl" x-cloak>
-                        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                            <div class="relative h-16 w-16 overflow-hidden rounded-lg border border-slate-200 bg-white">
-                                <div x-show="isReading"
-                                    class="absolute inset-0 flex items-center justify-center bg-white/80">
-                                    <svg class="h-5 w-5 animate-spin text-slate-400" xmlns="http://www.w3.org/2000/svg"
-                                        fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10"
-                                            stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor"
-                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                        </path>
-                                    </svg>
+                        <div class="relative overflow-hidden rounded-xl">
+                            <div class="pointer-events-none absolute inset-0 rounded-xl border border-[#CCDEFD] bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.05)_0,rgba(15,76,146,0.05)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
+                                aria-hidden="true"></div>
+                            <div class="relative z-10 flex items-center gap-3 p-3">
+                                <div
+                                    class="relative h-16 w-16 overflow-hidden rounded-lg border border-[#CCDEFD] bg-white">
+                                    <div x-show="isReading"
+                                        class="absolute inset-0 flex items-center justify-center bg-white/80">
+                                        <svg class="h-5 w-5 animate-spin text-[#0F4C92]/50"
+                                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10"
+                                                stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor"
+                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <img :src="previewUrl" alt="Preview foto" class="h-full w-full object-cover">
                                 </div>
-                                <img :src="previewUrl" alt="Preview foto" class="h-full w-full object-cover">
-                            </div>
-                            <div class="text-xs text-slate-600">
-                                <p class="font-medium">Preview foto</p>
-                                <p x-show="fileName" x-text="fileName"></p>
-                                <button type="button" class="text-slate-500 hover:text-slate-700"
-                                    @click="clear()">Hapus foto</button>
+                                <div class="text-xs text-slate-600">
+                                    <p class="font-medium">Preview foto</p>
+                                    <p x-show="fileName" x-text="fileName"></p>
+                                    <button type="button" class="text-[#0F4C92]/70 hover:text-[#0F4C92]"
+                                        @click="clear()">Hapus foto</button>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex justify-end">
                         <button type="submit"
-                            class="inline-flex items-center gap-2 rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+                            class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#CCDEFD] bg-white px-4 py-2 text-sm font-semibold text-[#0F4C92] shadow-sm hover:bg-[#CCDEFD]/50"
                             :disabled="isSubmitting">
                             <span x-show="!isSubmitting">Kirim saran</span>
                             <span x-show="isSubmitting" x-cloak>Mengirim...</span>
@@ -82,24 +93,27 @@
             </div>
         </div>
     </main>
-    </div>
 
     <div x-show="confirmOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
         <div class="absolute inset-0 bg-slate-900/40" @click="confirmOpen = false"></div>
-        <div class="relative mx-4 w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
-            <h2 class="text-lg font-semibold text-slate-900">Kirim saran dengan foto?</h2>
-            <p class="mt-2 text-sm text-slate-500">
-                Foto yang kamu unggah akan ikut diproses sebagai bukti.
-            </p>
-            <div class="mt-4 flex items-center justify-end gap-2">
-                <button type="button" @click="confirmOpen = false"
-                    class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
-                    Batal
-                </button>
-                <button type="button" @click="confirmAndSubmit()"
-                    class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
-                    Ya, kirim
-                </button>
+        <div class="relative mx-4 w-full max-w-sm overflow-hidden rounded-2xl bg-white p-5 shadow-xl">
+            <div class="pointer-events-none absolute inset-0 rounded-2xl border border-[#CCDEFD] bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.04)_0,rgba(15,76,146,0.04)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
+                aria-hidden="true"></div>
+            <div class="relative z-10">
+                <h2 class="text-lg font-semibold text-slate-900">Kirim saran dengan foto?</h2>
+                <p class="mt-2 text-sm text-slate-500">
+                    Foto yang kamu unggah akan ikut diproses sebagai bukti.
+                </p>
+                <div class="mt-4 flex items-center justify-end gap-2">
+                    <button type="button" @click="confirmOpen = false"
+                        class="rounded-lg border border-[#CCDEFD] px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-[#CCDEFD]/30">
+                        Batal
+                    </button>
+                    <button type="button" @click="confirmAndSubmit()"
+                        class="rounded-lg bg-[#0F4C92] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F4C92]/90">
+                        Ya, kirim
+                    </button>
+                </div>
             </div>
         </div>
     </div>

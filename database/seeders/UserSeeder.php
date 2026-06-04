@@ -81,6 +81,12 @@ class UserSeeder extends Seeder
                 'nama'  => 'Guest',
                 'email' => 'guest@gmail.com',
             ],
+            [
+                'id' => 12,
+                'role_id' => 3,
+                'nama' => 'Anonim',
+                'email' => 'anonim@gmail.com',
+            ]
         ];
 
         foreach ($users as $data) {

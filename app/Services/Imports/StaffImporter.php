@@ -3,6 +3,7 @@
 namespace App\Services\Imports;
 
 use App\Models\Pegawai;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -82,7 +83,7 @@ class StaffImporter
 
                     try {
                         $user = User::create([
-                            'role_id' => 2,
+                            'role_id' => Role::ROLE_USER,
                             'nama' => Str::limit($nama, 100, ''),
                             'email' => Str::limit($email, 100, ''),
                             'email2' => $email2 !== null ? Str::limit($email2, 100, '') : null,
