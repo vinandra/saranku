@@ -1,6 +1,18 @@
 <x-layouts.home>
     <main class="relative mx-auto flex w-full max-w-6xl justify-center px-4 py-16">
         <div class="relative w-full max-w-2xl">
+            @if (session('success'))
+                <div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if ($errors->has('login'))
+                <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {{ $errors->first('login') }}
+                </div>
+            @endif
+
             <div
                 class="relative overflow-hidden rounded-3xl border border-[#CCDEFD] bg-white p-6 shadow-sm shadow-[#0F4C92]/5 sm:p-8">
                 <div class="relative z-10 mx-auto max-w-xl space-y-3 text-center">
@@ -13,12 +25,13 @@
                         Seluruh Sivitas Akademika
                     </h1>
                     <p class="text-sm text-slate-500">
-                        Sampaikan saran, keluhan, atau laporan Anda dengan mudah dan aman. kami berkomitmen untuk
-                        memproses saran Anda dengan cepat dan transparan.
+                        Sampaikan saran, keluhan, atau laporan Anda dengan mudah dan terjamin. kami berkomitmen untuk
+                        memproses saran Anda dengan cepat.
                     </p>
                 </div>
 
-                <form x-ref="form" method="POST" action="{{ route('guest.saran.store') }}"
+                <form x-ref="form" method="POST"
+                    action="{{ $isLoggedIn ? route('user.saran.store') : route('guest.saran.store') }}"
                     class="relative z-10 mt-6 space-y-4" enctype="multipart/form-data" @submit.prevent="handleSubmit()">
                     @csrf
                     <div class="relative overflow-hidden rounded-2xl">
@@ -40,7 +53,11 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-                        <span>Saran disimpan sebagai user anonim.</span>
+                        @if ($isLoggedIn)
+                            <span>Saran akan dikirim menggunakan akun Anda.</span>
+                        @else
+                            <span>Masuk akun untuk pelacakan, atau kirim sebagai anonim.</span>
+                        @endif
                         <label for="guest-photo"
                             class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#CCDEFD] bg-white px-3 py-2 text-xs text-[#0F4C92] hover:bg-[#CCDEFD]/40">
                             <i data-lucide="image-plus" class="h-4 w-4"></i>
@@ -94,29 +111,7 @@
         </div>
     </main>
 
-    <div x-show="confirmOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
-        <div class="absolute inset-0 bg-slate-900/40" @click="confirmOpen = false"></div>
-        <div class="relative mx-4 w-full max-w-sm overflow-hidden rounded-2xl bg-white p-5 shadow-xl">
-            <div class="pointer-events-none absolute inset-0 rounded-2xl border border-[#CCDEFD] bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.04)_0,rgba(15,76,146,0.04)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
-                aria-hidden="true"></div>
-            <div class="relative z-10">
-                <h2 class="text-lg font-semibold text-slate-900">Kirim saran dengan foto?</h2>
-                <p class="mt-2 text-sm text-slate-500">
-                    Foto yang kamu unggah akan ikut diproses sebagai bukti.
-                </p>
-                <div class="mt-4 flex items-center justify-end gap-2">
-                    <button type="button" @click="confirmOpen = false"
-                        class="rounded-lg border border-[#CCDEFD] px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-[#CCDEFD]/30">
-                        Batal
-                    </button>
-                    <button type="button" @click="confirmAndSubmit()"
-                        class="rounded-lg bg-[#0F4C92] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F4C92]/90">
-                        Ya, kirim
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <x-homeModal />
 
     <div x-show="isSubmitting" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40">
     </div>
@@ -124,11 +119,43 @@
     <script>
         function guestSaranForm() {
             return {
+                isLoggedIn: @json($isLoggedIn),
                 previewUrl: null,
                 fileName: '',
                 isReading: false,
                 isSubmitting: false,
                 confirmOpen: false,
+                modalStep: 'warning',
+                saranText: '',
+                loginNama: '',
+                loginEmail: '',
+                loginTipe: 'mahasiswa',
+                loginTipeOpen: false,
+                loginOpenSuggestions: false,
+                loginSuggestions: [],
+                loginTouched: {
+                    nama: false,
+                    email: false,
+                },
+
+                get loginTipeLabel() {
+                    return this.loginTipe === 'pegawai' ? 'Pegawai' : 'Mahasiswa';
+                },
+
+                get loginShowNamaError() {
+                    return this.loginTouched.nama && this.loginNama.trim() === '';
+                },
+
+                get loginShowEmailError() {
+                    return this.loginTouched.email && (this.loginEmail === '' || !this.validateEmail(this.loginEmail));
+                },
+
+                get loginEmailErrorMessage() {
+                    if (this.loginEmail === '') return 'Email wajib diisi.';
+                    if (!this.validateEmail(this.loginEmail)) return 'Masukkan email yang valid.';
+                    return '';
+                },
+
                 preview(event) {
                     const file = event.target.files?.[0];
                     if (!file) {
@@ -147,6 +174,7 @@
                     };
                     reader.readAsDataURL(file);
                 },
+
                 clear() {
                     this.previewUrl = null;
                     this.fileName = '';
@@ -155,18 +183,126 @@
                         input.value = '';
                     }
                 },
+
                 handleSubmit() {
-                    if (this.previewUrl) {
-                        this.confirmOpen = true;
+                    if (this.isLoggedIn) {
+                        this.isSubmitting = true;
+                        this.$refs.form.submit();
                         return;
                     }
-                    this.confirmAndSubmit();
+
+                    this.saranText = this.$refs.form.querySelector('[name=saran]')?.value ?? '';
+                    this.confirmOpen = true;
+                    this.modalStep = 'warning';
+                    this.$nextTick(() => window.renderLucide?.());
                 },
-                confirmAndSubmit() {
+
+                closeModal() {
+                    this.confirmOpen = false;
+                    this.modalStep = 'warning';
+                    this.loginTouched = {
+                        nama: false,
+                        email: false
+                    };
+                },
+
+                openLoginStep() {
+                    this.modalStep = 'login';
+                    this.$nextTick(() => window.renderLucide?.());
+                },
+
+                submitAnonymous() {
                     this.confirmOpen = false;
                     this.isSubmitting = true;
+                    this.$refs.form.action = @json(route('guest.saran.store'));
                     this.$refs.form.submit();
-                }
+                },
+
+                setLoginTipe(value) {
+                    this.loginTipe = value;
+                    this.loginTipeOpen = false;
+                    this.loginSuggestions = [];
+                    this.loginOpenSuggestions = false;
+                    if (this.loginNama.trim().length >= 2) {
+                        this.fetchLoginSuggestions();
+                    }
+                    this.$nextTick(() => window.renderLucide?.());
+                },
+
+                async fetchLoginSuggestions() {
+                    const query = this.loginNama.trim();
+                    if (query.length < 2) {
+                        this.loginSuggestions = [];
+                        this.loginOpenSuggestions = false;
+                        return;
+                    }
+
+                    try {
+                        const url = new URL(@json(route('login.suggest-names')));
+                        url.searchParams.set('q', query);
+                        url.searchParams.set('tipe', this.loginTipe);
+
+                        const response = await fetch(url);
+                        if (!response.ok) {
+                            this.loginSuggestions = [];
+                            return;
+                        }
+
+                        this.loginSuggestions = await response.json();
+                        this.loginOpenSuggestions = this.loginSuggestions.length > 0;
+                    } catch {
+                        this.loginSuggestions = [];
+                        this.loginOpenSuggestions = false;
+                    }
+                },
+
+                selectLoginSuggestion(name) {
+                    this.loginNama = name;
+                    this.loginOpenSuggestions = false;
+                    this.loginSuggestions = [];
+                },
+
+                closeLoginSuggestionsDelayed() {
+                    setTimeout(() => {
+                        this.loginOpenSuggestions = false;
+                    }, 150);
+                },
+
+                validateEmail(email) {
+                    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    return re.test(email);
+                },
+
+                submitWithLogin(event) {
+                    this.loginTouched.nama = true;
+                    this.loginTouched.email = true;
+
+                    if (this.loginShowNamaError || this.loginShowEmailError) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    this.saranText = this.$refs.form.querySelector('[name=saran]')?.value ?? '';
+
+                    const photoInput = this.$refs.form.querySelector('[name=photo]');
+                    const loginPhotoInput = this.$refs.loginPhotoInput;
+                    if (photoInput?.files?.[0] && loginPhotoInput) {
+                        const dt = new DataTransfer();
+                        dt.items.add(photoInput.files[0]);
+                        loginPhotoInput.files = dt.files;
+                    }
+
+                    this.isSubmitting = true;
+                },
+
+                init() {
+                    @if ($errors->has('login') && old('saran'))
+                        this.saranText = @json(old('saran'));
+                        this.confirmOpen = true;
+                        this.modalStep = 'login';
+                        this.$nextTick(() => window.renderLucide?.());
+                    @endif
+                },
             }
         }
     </script>

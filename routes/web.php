@@ -10,6 +10,7 @@ use App\Http\Controllers\OverviewController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.saran.store');
+Route::post('/saran-guest/login', [HomeController::class, 'storeWithLogin'])->name('guest.saran.login');
 
 Route::get('/about', function () {return view('pages.about');})->name('about');
 Route::get('/features', function () {return view('pages.features');})->name('features');

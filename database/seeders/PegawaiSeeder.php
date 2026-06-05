@@ -15,6 +15,12 @@ class PegawaiSeeder extends Seeder
     {
         $pegawai = [
             [
+                'user_id' => 1,
+                'departemen_id' => null,
+                'nip' => '1234567888',
+                'jenis_pegawai' => 'staff',
+            ],
+            [
                 'user_id' => 2,
                 'departemen_id' => null,
                 'nip' => '1234567890',

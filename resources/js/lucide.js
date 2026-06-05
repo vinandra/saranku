@@ -31,6 +31,10 @@ import {
     LifeBuoy,
     Users,
     Mail,
+    TriangleAlert,
+    Ghost,
+    Send,
+    ClipboardList,
 } from "lucide/dist/esm/lucide/src/lucide.js";
 
 function renderLucide() {
@@ -67,6 +71,10 @@ function renderLucide() {
             LifeBuoy,
             Users,
             Mail,
+            TriangleAlert,
+            Ghost,
+            Send,
+            ClipboardList,
         },
     });
 }
