@@ -12,6 +12,8 @@ class StaffImporter
 {
     private const NIP_MAX_LENGTH = 35;
 
+    private const JENIS_PEGAWAI = 'dosen';
+
     public function __construct(
         private readonly XlsxReader $reader = new XlsxReader(),
     ) {}
@@ -58,15 +60,10 @@ class StaffImporter
                         continue;
                     }
 
-                    if ($email1 === '' && $email2Raw === '') {
-                        $skipped++;
-                        continue;
-                    }
-
                     $email = $email1 !== '' ? $email1 : $email2Raw;
                     $email2 = null;
 
-                    if ($email1 !== '' && $email2Raw !== '') {
+                    if ($email1 !== '' && $email2Raw !== '' && $email1 !== $email2Raw) {
                         $email2 = $email2Raw;
                     }
 
@@ -76,7 +73,23 @@ class StaffImporter
                         continue;
                     }
 
-                    if ($this->isDuplicate($email, $nip)) {
+                    $existingPegawai = Pegawai::where('nip', $nip)->first();
+                    if ($existingPegawai !== null) {
+                        if ($existingPegawai->jenis_pegawai !== self::JENIS_PEGAWAI) {
+                            $existingPegawai->update(['jenis_pegawai' => self::JENIS_PEGAWAI]);
+                            $imported++;
+                        } else {
+                            $skipped++;
+                        }
+
+                        continue;
+                    }
+
+                    if ($email === '') {
+                        $email = $this->generateEmailFromNip($nip);
+                    }
+
+                    if ($this->isDuplicateEmail($email)) {
                         $skipped++;
                         continue;
                     }
@@ -95,7 +108,7 @@ class StaffImporter
                             'user_id' => $user->id,
                             'departemen_id' => null,
                             'nip' => $nip,
-                            'jenis_pegawai' => null,
+                            'jenis_pegawai' => self::JENIS_PEGAWAI,
                         ]);
 
                         $imported++;
@@ -115,16 +128,26 @@ class StaffImporter
         return Str::lower(trim($value));
     }
 
-    private function isDuplicate(string $email, string $nip): bool
+    private function isDuplicateEmail(string $email): bool
     {
-        if (Pegawai::where('nip', $nip)->exists()) {
-            return true;
-        }
-
         return User::query()
             ->where('email', $email)
             ->orWhere('email2', $email)
             ->exists();
+    }
+
+    private function generateEmailFromNip(string $nip): string
+    {
+        $local = str_replace('.', '', $nip);
+        $candidate = Str::limit("{$local}@dsn.dinus.ac.id", 100, '');
+        $suffix = 1;
+
+        while ($this->isDuplicateEmail($candidate)) {
+            $candidate = Str::limit("{$local}{$suffix}@dsn.dinus.ac.id", 100, '');
+            $suffix++;
+        }
+
+        return $candidate;
     }
 
     /**

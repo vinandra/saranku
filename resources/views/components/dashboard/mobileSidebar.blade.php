@@ -30,6 +30,15 @@
                     class="h-4 w-4 {{ request()->is('admin/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
                 Daftar Saran
             </a>
+            <x-dashboard.sidebar-dropdown icon="users" label="Manajemen Pegawai" :default-open="true"
+                :active="request()->is('admin/akunManajemen*')">
+                <x-dashboard.sidebar-sublink href="#" :active="request()->is('admin/akunManajemen/pegawai*')">
+                    Daftar Pegawai
+                </x-dashboard.sidebar-sublink>
+                <x-dashboard.sidebar-sublink href="#" :active="request()->is('admin/akunManajemen/akun*')">
+                    Kelola Akun
+                </x-dashboard.sidebar-sublink>
+            </x-dashboard.sidebar-dropdown>
         </nav>
     @endif
 
