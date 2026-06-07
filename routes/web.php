@@ -8,6 +8,7 @@ use App\Http\Controllers\Staff\KelolaSaranController;
 use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\OverviewController;
 use App\Http\Controllers\Admin\KelolaPegawaiController;
+use App\Http\Controllers\Admin\KelolaMahasiswaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/saran-guest', [HomeController::class, 'storeGuest'])->name('guest.saran.store');
@@ -38,6 +39,8 @@ Route::middleware(['auth', 'role:Role::ROLE_ADMIN'])
         Route::get('/dashboard', [OverviewController::class, 'admin'])->name('dashboard');
         Route::resource('daftarSaran', DaftarSaranController::class);
         Route::get('manajemenPegawai', [KelolaPegawaiController::class, 'index'])->name('manajemenPegawai.index');
+        Route::put('manajemenPegawai/{pegawai}', [KelolaPegawaiController::class, 'update'])->name('manajemenPegawai.update');
+        Route::get('manajemenMahasiswa', [KelolaMahasiswaController::class, 'index'])->name('manajemenMahasiswa.index');
     });
 
 Route::middleware(['auth', 'role:Role::ROLE_STAFF'])

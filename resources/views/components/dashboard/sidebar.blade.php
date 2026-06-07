@@ -17,12 +17,12 @@
                 active="{{ request()->is('admin/dashboard') }}">Dashboard</x-sidebar-link>
             <x-sidebar-link href="{{ route('admin.daftarSaran.index') }}" icon="ListChecks"
                 active="{{ request()->is('admin/daftarSaran*') }}">Daftar Saran</x-sidebar-link>
-            <x-dashboard.sidebar-dropdown icon="users" label="Manajemen Pegawai" :default-open="true" :active="request()->is('admin/akunManajemen*')">
+            <x-dashboard.sidebar-dropdown icon="users" label="Manajemen Akun" :default-open="true" :active="request()->is('admin/akunManajemen*')">
                 <x-dashboard.sidebar-sublink href="{{ route('admin.manajemenPegawai.index') }}" :active="request()->is('admin/akunManajemen/akun*')">
-                    Kelola Akun pegawai
+                    Akun Pegawai
                 </x-dashboard.sidebar-sublink>
-                <x-dashboard.sidebar-sublink href="#" :active="request()->is('admin/akunManajemen/akun*')">
-                    Daftar Akun Mhs
+                <x-dashboard.sidebar-sublink href="{{ route('admin.manajemenMahasiswa.index') }}" :active="request()->is('admin/akunManajemen/akun*')">
+                    Akun Mahasiswa
                 </x-dashboard.sidebar-sublink>
             </x-dashboard.sidebar-dropdown>
         </nav>
