@@ -15,17 +15,18 @@ class StaffImporter
     private const JENIS_PEGAWAI = 'dosen';
 
     public function __construct(
-        private readonly XlsxReader $reader = new XlsxReader(),
+        private readonly CsvReader $reader = new CsvReader(),
     ) {}
 
     /**
+     * @param  callable(int, int, int): void|null  $onProgress  (processed, imported, skipped)
      * @return array{imported: int, skipped: int, errors: array<int, string>}
      */
-    public function import(string $path, int $chunkSize = 500): array
+    public function import(string $path, int $chunkSize = 500, ?callable $onProgress = null): array
     {
-        $rows = $this->reader->readRows($path);
-        $header = array_map('strtolower', array_map('trim', $rows[0] ?? []));
-        $dataRows = array_slice($rows, 1);
+        $this->reader->assertReadable($path);
+
+        $header = array_map('strtolower', array_map('trim', $this->reader->readHeader($path)));
 
         $nipIndex = $this->columnIndex($header, ['nip']);
         $namaIndex = $this->columnIndex($header, ['nama']);
@@ -35,8 +36,9 @@ class StaffImporter
         $imported = 0;
         $skipped = 0;
         $errors = [];
+        $processed = 0;
 
-        foreach (array_chunk($dataRows, $chunkSize, true) as $chunk) {
+        foreach ($this->reader->batches($path, $chunkSize) as $chunk) {
             DB::transaction(function () use (
                 $chunk,
                 $nipIndex,
@@ -48,8 +50,6 @@ class StaffImporter
                 &$errors
             ) {
                 foreach ($chunk as $lineNumber => $row) {
-                    $rowNumber = $lineNumber + 2;
-
                     $nip = trim($row[$nipIndex] ?? '');
                     $nama = trim($row[$namaIndex] ?? '');
                     $email1 = $this->normalizeEmail($row[$email1Index] ?? '');
@@ -68,7 +68,7 @@ class StaffImporter
                     }
 
                     if (strlen($nip) > self::NIP_MAX_LENGTH) {
-                        $errors[$rowNumber] = "NIP terlalu panjang ({$nip})";
+                        $errors[$lineNumber] = "NIP terlalu panjang ({$nip})";
                         $skipped++;
                         continue;
                     }
@@ -113,11 +113,17 @@ class StaffImporter
 
                         $imported++;
                     } catch (\Throwable $exception) {
-                        $errors[$rowNumber] = $exception->getMessage();
+                        $errors[$lineNumber] = $exception->getMessage();
                         $skipped++;
                     }
                 }
             });
+
+            $processed += count($chunk);
+
+            if ($onProgress !== null) {
+                $onProgress($processed, $imported, $skipped);
+            }
         }
 
         return compact('imported', 'skipped', 'errors');
@@ -125,7 +131,13 @@ class StaffImporter
 
     private function normalizeEmail(string $value): string
     {
-        return Str::lower(trim($value));
+        $normalized = Str::lower(trim($value));
+
+        if ($normalized === '' || $normalized === '-') {
+            return '';
+        }
+
+        return $normalized;
     }
 
     private function isDuplicateEmail(string $email): bool

@@ -11,17 +11,18 @@ use Illuminate\Support\Str;
 class MahasiswaImporter
 {
     public function __construct(
-        private readonly XlsxReader $reader = new XlsxReader(),
+        private readonly CsvReader $reader = new CsvReader(),
     ) {}
 
     /**
+     * @param  callable(int, int, int): void|null  $onProgress  (processed, imported, skipped)
      * @return array{imported: int, skipped: int, errors: array<int, string>}
      */
-    public function import(string $path, int $chunkSize = 500): array
+    public function import(string $path, int $chunkSize = 500, ?callable $onProgress = null): array
     {
-        $rows = $this->reader->readRows($path);
-        $header = array_map('strtolower', array_map('trim', $rows[0] ?? []));
-        $dataRows = array_slice($rows, 1);
+        $this->reader->assertReadable($path);
+
+        $header = array_map('strtolower', array_map('trim', $this->reader->readHeader($path)));
 
         $nimIndex = $this->columnIndex($header, ['nim']);
         $namaIndex = $this->columnIndex($header, ['nama']);
@@ -31,8 +32,9 @@ class MahasiswaImporter
         $imported = 0;
         $skipped = 0;
         $errors = [];
+        $processed = 0;
 
-        foreach (array_chunk($dataRows, $chunkSize, true) as $chunk) {
+        foreach ($this->reader->batches($path, $chunkSize) as $chunk) {
             DB::transaction(function () use (
                 $chunk,
                 $nimIndex,
@@ -44,8 +46,6 @@ class MahasiswaImporter
                 &$errors
             ) {
                 foreach ($chunk as $lineNumber => $row) {
-                    $rowNumber = $lineNumber + 2;
-
                     $nim = trim($row[$nimIndex] ?? '');
                     $nama = trim($row[$namaIndex] ?? '');
                     $email = Str::lower(trim($row[$emailIndex] ?? ''));
@@ -57,7 +57,7 @@ class MahasiswaImporter
                     }
 
                     if (strlen($nim) > 20) {
-                        $errors[$rowNumber] = "NIM terlalu panjang ({$nim})";
+                        $errors[$lineNumber] = "NIM terlalu panjang ({$nim})";
                         $skipped++;
                         continue;
                     }
@@ -86,11 +86,17 @@ class MahasiswaImporter
 
                         $imported++;
                     } catch (\Throwable $exception) {
-                        $errors[$rowNumber] = $exception->getMessage();
+                        $errors[$lineNumber] = $exception->getMessage();
                         $skipped++;
                     }
                 }
             });
+
+            $processed += count($chunk);
+
+            if ($onProgress !== null) {
+                $onProgress($processed, $imported, $skipped);
+            }
         }
 
         return compact('imported', 'skipped', 'errors');
