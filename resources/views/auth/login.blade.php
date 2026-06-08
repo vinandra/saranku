@@ -113,12 +113,6 @@
                     </button>
                 </div>
             </form>
-
-            <p class="mt-8 text-center text-sm text-slate-500">
-                Belum punya akun?
-                <a href="{{ route('register') }}"
-                    class="font-medium leading-6 text-slate-900 hover:underline underline-offset-4">Daftar</a>
-            </p>
         </div>
     </div>
 

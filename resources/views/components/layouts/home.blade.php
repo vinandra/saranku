@@ -45,12 +45,8 @@
 
                     <div class="hidden items-center gap-2 md:flex sm:gap-3">
                         <a href="{{ route('login') }}"
-                            class="rounded-md px-3 py-2 text-sm font-medium text-blue-100 transition hover:bg-blue-700/60 hover:text-white">
-                            Masuk
-                        </a>
-                        <a href="{{ route('register') }}"
                             class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-blue-800 shadow-sm transition hover:bg-blue-50">
-                            Sign up
+                            Masuk
                         </a>
                     </div>
 
@@ -104,12 +100,8 @@
 
                 <div class="space-y-2 border-t border-slate-100 p-4">
                     <a href="{{ route('login') }}" @click="mobileNavOpen = false"
-                        class="flex w-full items-center justify-center rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-                        Log in
-                    </a>
-                    <a href="{{ route('register') }}" @click="mobileNavOpen = false"
                         class="flex w-full items-center justify-center rounded-full bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900">
-                        Sign up
+                        Masuk
                     </a>
                 </div>
             </aside>
