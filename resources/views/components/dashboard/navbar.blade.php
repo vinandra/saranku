@@ -23,7 +23,7 @@
                 </div>
             </div>
         </div>
-        <div class="relative flex items-center gap-3">
+        {{-- <div class="relative flex items-center gap-3">
             <button
                 class="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200"
                 @click="bellOpen = !bellOpen">
@@ -33,7 +33,7 @@
             <div x-show="bellOpen" x-transition @click.away="bellOpen = false"
                 class="absolute right-0 top-12 w-72 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg">
                 <div class="flex items-center justify-between">
-                    <p class="text-sm font-semibold">Notifications</p>
+                    <p class="text-sm font-semibold">Notifikasi</p>
                     <button class="text-xs text-slate-500" @click="bellOpen = false">Close</button>
                 </div>
                 <div class="mt-4 space-y-3 text-sm">
@@ -60,6 +60,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 </header>

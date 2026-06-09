@@ -2,12 +2,19 @@
     @php
         $statusLabels = [
             'new' => 'Baru',
+            'read' => 'Dibaca',
             'processing' => 'Diproses',
             'completed' => 'Selesai',
         ];
     @endphp
 
     <div class="space-y-6">
+        @if (session('success'))
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                {{ session('success') }}
+            </div>
+        @endif
+
         <div class="space-y-1">
             <div class="flex items-center gap-2 text-sm text-slate-500">
                 <span>Dashboard</span>
@@ -20,13 +27,42 @@
             </p>
         </div>
 
+        <form method="GET" action="{{ route('admin.daftarSaran.index') }}"
+            class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div class="flex-1">
+                <label for="departemen_id" class="sr-only">Filter departemen</label>
+                <select id="departemen_id" name="departemen_id"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200">
+                    <option value="">Semua departemen</option>
+                    @foreach ($departemen as $dept)
+                        <option value="{{ $dept->id }}" @selected((string) $departemenFilter === (string) $dept->id)>
+                            {{ $dept->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+                    <i data-lucide="filter" class="h-4 w-4"></i>
+                    Filter
+                </button>
+                @if ($departemenFilter)
+                    <a href="{{ route('admin.daftarSaran.index') }}"
+                        class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                        Reset
+                    </a>
+                @endif
+            </div>
+        </form>
+
         <div class="space-y-4">
             @forelse ($saran as $item)
                 <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div class="min-w-0 space-y-2">
                             <p class="text-sm font-medium text-slate-900">
-                                {{ $item->content }}
+                                {{ Str::limit($item->content, 120) }}
                             </p>
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                                 <span>
@@ -38,6 +74,8 @@
                                 <span>Label: {{ $item->klasifikasiTerbaru?->label ?? '-' }}</span>
                                 <span>·</span>
                                 <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
+                                <span>·</span>
+                                <span>Status: {{ $statusLabels[$item->status] ?? $item->status }}</span>
                                 <span>·</span>
                                 <span>Sentimen: {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
                                 @if ($item->photo_proof)
@@ -54,82 +92,31 @@
                             </p>
                         </div>
 
-                        <div class="flex w-full flex-wrap items-center justify-end gap-3 sm:w-auto">
-                            <div x-data="{ open: false }" class="relative">
-                                <button type="button" @click="open = true"
-                                    class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
-                                    <i data-lucide="eye" class="h-4 w-4"></i>
-                                </button>
-
-                                <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center">
-                                    <div class="absolute inset-0 bg-slate-900/40" @click="open = false"></div>
-                                    <div
-                                        class="relative mx-4 w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl sm:p-6">
-                                        <div class="flex items-center justify-between">
-                                            <h2 class="text-lg font-semibold text-slate-900">Detail Saran</h2>
-                                            <button type="button" @click="open = false"
-                                                class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100">
-                                                <i data-lucide="x" class="h-4 w-4"></i>
-                                            </button>
-                                        </div>
-                                        <div class="mt-4 space-y-4 text-sm text-slate-700">
-                                            <div>
-                                                <p class="text-xs font-medium text-slate-500">Isi saran</p>
-                                                <p class="mt-1 text-slate-900">{{ $item->content }}</p>
-                                            </div>
-                                            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                                                <span>Status: {{ $statusLabels[$item->status] ?? $item->status }}</span>
-                                                <span>·</span>
-                                                <span>Label: {{ $item->klasifikasiTerbaru?->label ?? '-' }}</span>
-                                                <span>·</span>
-                                                <span>Departemen: {{ $item->departemen?->nama ?? '-' }}</span>
-                                                <span>·</span>
-                                                <span>Sentimen:
-                                                    {{ $item->klasifikasiTerbaru?->sentimen ?? '-' }}</span>
-                                            </div>
-                                            @if ($item->photo_proof)
-                                                <div>
-                                                    <p class="text-xs font-medium text-slate-500">Bukti foto</p>
-                                                    <div
-                                                        class="mt-2 overflow-hidden rounded-xl border border-slate-200">
-                                                        <img src="{{ asset('storage/' . $item->photo_proof) }}"
-                                                            alt="Foto bukti" class="h-56 w-full object-cover">
-                                                    </div>
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <form method="POST" action="{{ route('admin.daftarSaran.update', $item) }}"
-                                x-data="{ saving: false }" @submit="saving = true">
-                                @csrf
-                                @method('PUT')
-                                <div class="flex items-center gap-2">
-                                    <select name="status"
-                                        class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-300 focus:outline-none"
-                                        @change="$el.form.requestSubmit()">
-                                        <option value="new" @selected($item->status === 'new')>Baru</option>
-                                        <option value="processing" @selected($item->status === 'processing')>Sedang diproses</option>
-                                        <option value="completed" @selected($item->status === 'completed')>Selesai</option>
-                                    </select>
-                                    <span x-show="saving" x-cloak class="text-xs text-slate-400">Menyimpan...</span>
-                                </div>
-                            </form>
+                        <div class="flex w-full items-center justify-end sm:w-auto">
+                            <a href="{{ route('admin.daftarSaran.edit', $item) }}"
+                                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                                <i data-lucide="pencil" class="h-4 w-4"></i>
+                                Edit Saran
+                            </a>
                         </div>
                     </div>
                 </div>
             @empty
                 <div
                     class="rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
-                    Belum ada saran masuk.
+                    @if ($departemenFilter)
+                        Tidak ada saran untuk departemen yang dipilih.
+                    @else
+                        Belum ada saran masuk.
+                    @endif
                 </div>
             @endforelse
         </div>
 
-        <div class="flex justify-end">
-            {{ $saran->links() }}
-        </div>
+        @if ($saran->hasPages())
+            <div class="flex justify-end">
+                {{ $saran->links() }}
+            </div>
+        @endif
     </div>
 </x-layouts.app>

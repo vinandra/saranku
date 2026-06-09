@@ -18,6 +18,9 @@ class HomeController extends Controller
 
     public function index()
     {
+        if (Auth::check()) {
+            return back();
+        }
         return view('pages.home', [
             'isLoggedIn' => Auth::check(),
         ]);
