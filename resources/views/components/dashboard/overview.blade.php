@@ -82,7 +82,7 @@
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-base font-semibold text-slate-900">Saran Terbaru</p>
-            <p class="text-sm text-slate-500">5 saran terakhir yang masuk</p>
+            <p class="text-sm text-slate-500">5 saran terakhir dari mahasiswa dan pegawai</p>
 
             <ul class="mt-6 space-y-5">
                 @forelse ($recentSaran as $item)
@@ -92,7 +92,7 @@
                             {{ $item['initial'] }}
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm font-medium text-slate-900">{{ $item['masked_name'] }}</p>
+                            <p class="truncate text-sm font-medium text-slate-900">{{ $item['title'] }}</p>
                             <p class="text-xs leading-relaxed text-slate-500">{{ $item['content'] }}</p>
                         </div>
                     </li>

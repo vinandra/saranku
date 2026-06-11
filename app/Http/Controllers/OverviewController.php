@@ -9,6 +9,9 @@ use Illuminate\View\View;
 
 class OverviewController extends Controller
 {
+    /** ID user anonim dari UserSeeder */
+    private const ANONYMOUS_USER_ID = 12;
+
     public function user(): View
     {
         return $this->renderOverview('pages.user.dashboard');
@@ -91,48 +94,28 @@ class OverviewController extends Controller
     private function getRecentSaran(): array
     {
         return Saran::query()
-            ->with('user:id,nama')
+            ->with(['user.mahasiswa', 'user.pegawai'])
+            ->where('user_id', '!=', self::ANONYMOUS_USER_ID)
+            ->whereNotNull('user_id')
+            ->whereHas('user', function ($query) {
+                $query->where(function ($builder) {
+                    $builder->whereHas('mahasiswa')
+                        ->orWhereHas('pegawai');
+                });
+            })
             ->latest()
             ->take(5)
             ->get()
-            ->map(fn (Saran $saran) => [
-                'masked_name' => $this->maskName($saran->user?->nama, $saran->user_id === null),
-                'content' => $this->truncateWords($saran->content),
-                'initial' => $this->getInitial($saran->user?->nama, $saran->user_id === null),
-            ])
+            ->map(function (Saran $saran) {
+                $isMahasiswa = $saran->user?->mahasiswa !== null;
+
+                return [
+                    'title' => $isMahasiswa ? 'Mahasiswa' : 'Pegawai',
+                    'content' => $this->truncateWords($saran->content),
+                    'initial' => $isMahasiswa ? 'M' : 'P',
+                ];
+            })
             ->all();
-    }
-
-    private function maskName(?string $name, bool $isAnonymous = false): string
-    {
-        if ($isAnonymous) {
-            return 'Anonim';
-        }
-
-        if ($name === null || trim($name) === '') {
-            return 'Anonim';
-        }
-
-        return collect(preg_split('/\s+/u', trim($name), -1, PREG_SPLIT_NO_EMPTY))
-            ->map(fn (string $word) => $this->maskWord($word))
-            ->implode(' ');
-    }
-
-    private function maskWord(string $word): string
-    {
-        $length = mb_strlen($word);
-
-        if ($length <= 1) {
-            return $word;
-        }
-
-        if ($length === 2) {
-            return mb_substr($word, 0, 1) . '*';
-        }
-
-        return mb_substr($word, 0, 1)
-            . str_repeat('*', $length - 2)
-            . mb_substr($word, -1);
     }
 
     private function truncateWords(string $text, int $limit = 35): string
@@ -144,14 +127,5 @@ class OverviewController extends Controller
         }
 
         return implode(' ', array_slice($words, 0, $limit)) . '...';
-    }
-
-    private function getInitial(?string $name, bool $isAnonymous = false): string
-    {
-        if ($isAnonymous || $name === null || trim($name) === '') {
-            return 'A';
-        }
-
-        return mb_strtoupper(mb_substr(trim($name), 0, 1));
     }
 }
