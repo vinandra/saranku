@@ -2,7 +2,7 @@
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 w-full max-w-[400px]">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm text-center mb-8">
             <div class="flex justify-center mb-6">
-                <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                <img src="{{ asset('img/icon/UdinusLogo-icon.png') }}" alt="Logo Universitas Dian Nuswantoro"
                     class="h-20 w-20 object-contain">
             </div>
 

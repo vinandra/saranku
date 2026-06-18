@@ -4,8 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo.png') }}">
-    <title>Beranda SaranKu</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo-icon.png') }}">
+    <title>{{ $title ?? 'Beranda SaranKu' }}</title>
+    <x-meta.open-graph
+        :title="$title ?? 'Beranda SaranKu'"
+        description="Fasilitas saran dan keluhan kampus Universitas Dian Nuswantoro untuk seluruh sivitas akademika."
+    />
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
     <style>
         [x-cloak] {
@@ -29,7 +33,7 @@
             <header class="sticky top-0 z-30 border-b border-blue-900/40 bg-blue-800 shadow-sm">
                 <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
                     <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 text-white">
-                        <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                        <img src="{{ asset('img/icon/UdinusLogo-icon.png') }}" alt="Logo Universitas Dian Nuswantoro"
                             class="h-9 w-9 shrink-0 rounded-full bg-white object-contain p-0.5">
                         <span class="text-base font-semibold tracking-tight">SaranDinus</span>
                     </a>
@@ -75,7 +79,7 @@
                 @click.away="mobileNavOpen = false">
                 <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                     <div class="flex items-center gap-2.5">
-                        <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                        <img src="{{ asset('img/icon/UdinusLogo-icon.png') }}" alt="Logo Universitas Dian Nuswantoro"
                             class="h-9 w-9 shrink-0 rounded-full bg-white object-contain ring-1 ring-slate-200">
                         <div>
                             <p class="text-xs text-slate-500">Menu</p>

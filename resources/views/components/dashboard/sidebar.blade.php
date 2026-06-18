@@ -2,7 +2,7 @@
     :class="sidebarCollapsed ? 'w-20 px-3 py-6' : 'w-64 p-6'">
     <div class="flex items-center gap-2">
         <div class="flex items-center gap-2">
-            <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+            <img src="{{ asset('img/icon/UdinusLogo-icon.png') }}" alt="Logo Universitas Dian Nuswantoro"
                 class="h-10 w-10 shrink-0 object-contain">
             <div x-show="!sidebarCollapsed">
                 <p class="text-sm text-slate-500">Saranku</p>

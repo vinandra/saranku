@@ -4,7 +4,7 @@
         <div class="text-center">
             <!-- Logo Icon -->
             <div class="flex justify-center mb-6">
-                <img src="{{ asset('img/icon/UdinusLogo.png') }}" alt="Logo Universitas Dian Nuswantoro"
+                <img src="{{ asset('img/icon/UdinusLogo-icon.png') }}" alt="Logo Universitas Dian Nuswantoro"
                     class="h-20 w-20 object-contain">
             </div>
 

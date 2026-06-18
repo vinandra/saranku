@@ -3,9 +3,13 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo-icon.png') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ $title ?? 'Dashboard' }}</title>
+    <x-meta.open-graph
+        :title="($title ?? 'Dashboard') . ' | SaranDinus'"
+        description="Dashboard SaranDinus — fasilitas saran dan keluhan kampus Universitas Dian Nuswantoro."
+    />
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
 </head>
 
