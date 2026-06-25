@@ -6,14 +6,14 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon/UdinusLogo-icon.png') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ $title ?? 'Dashboard' }}</title>
-    <x-meta.open-graph
-        :title="($title ?? 'Dashboard') . ' | SaranDinus'"
-        description="Dashboard SaranDinus — fasilitas saran dan keluhan kampus Universitas Dian Nuswantoro."
-    />
+    <x-meta.open-graph :title="($title ?? 'Dashboard') . ' | SaranDinus'"
+        description="Dashboard SaranDinus — fasilitas saran dan keluhan kampus Universitas Dian Nuswantoro." />
     @vite(['resources/css/app.css', 'resources/js/alpine.js', 'resources/js/lucide.js'])
 </head>
 
 <body class="bg-slate-100 text-slate-900">
+    <x-preloader />
+
     <div id="app" x-data="dashboard()" class="min-h-screen">
         <div class="flex min-h-screen">
             <!-- Sidebar -->

@@ -221,7 +221,12 @@
                 },
 
                 init() {
-                    this.$nextTick(() => window.renderLucide?.());
+                    const release = window.pageLoader?.hold('loginForm');
+
+                    this.$nextTick(() => {
+                        window.renderLucide?.();
+                        release?.();
+                    });
                 },
             };
         }

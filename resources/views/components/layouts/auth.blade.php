@@ -76,6 +76,8 @@
 </head>
 
 <body {{ $attributes->class('relative min-h-screen antialiased bg-slate-50 text-slate-900 overflow-y-auto') }}>
+    <x-preloader />
+
     <a href="{{ route('home') }}"
         class="auth-beranda-link absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
