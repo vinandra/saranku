@@ -13,25 +13,72 @@
         <div class="space-y-4">
             @forelse ($saran as $item)
                 <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="space-y-2">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="min-w-0 space-y-2">
                             <p class="text-sm font-medium text-slate-900">
                                 {{ $item->content }}
                             </p>
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                                <span>Status: {{ $item->status_label }}</span>
-                                <span>·</span>
-                                <span>Label: {{ optional($item->klasifikasiTerbaru)->label ?? '-' }}</span>
-                                <span>·</span>
-                                <span>Departemen: {{ optional($item->departemen)->nama ?? '-' }}</span>
-                                <span>·</span>
-                                <span>Sentimen: {{ optional($item->klasifikasiTerbaru)->sentimen ?? '-' }}</span>
+                                <span @class([
+                                    'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium',
+                                    'bg-slate-900 text-white' => $item->status === 'new',
+                                    'bg-amber-50 text-amber-700 ring-1 ring-amber-100' => $item->status === 'processing',
+                                    'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100' => $item->status === 'completed',
+                                ])>
+                                    <span @class([
+                                        'h-1.5 w-1.5 rounded-full',
+                                        'bg-emerald-400' => $item->status === 'new',
+                                        'bg-amber-400' => $item->status === 'processing',
+                                        'bg-emerald-500' => $item->status === 'completed',
+                                    ])></span>
+                                    {{ $item->status_label }}
+                                </span>
+
+                                @php
+                                    $label = $item->klasifikasiTerbaru?->label;
+                                    $sentimen = $item->klasifikasiTerbaru?->sentimen;
+                                @endphp
+
+                                <span @class([
+                                    'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1',
+                                    'bg-amber-50 text-amber-700 ring-amber-100' => $label,
+                                    'bg-slate-50 text-slate-600 ring-slate-200' => !$label,
+                                ])>
+                                    <i data-lucide="tag" class="h-3 w-3"></i>
+                                    {{ $label ?? 'Belum diklasifikasi' }}
+                                </span>
+
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200">
+                                    <i data-lucide="building-2" class="h-3 w-3"></i>
+                                    {{ $item->departemen?->nama ?? 'Departemen Kampus' }}
+                                </span>
+
+                                <span @class([
+                                    'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1',
+                                    'bg-emerald-50 text-emerald-700 ring-emerald-100' => $sentimen === 'positif',
+                                    'bg-rose-50 text-rose-700 ring-rose-100' => $sentimen === 'negatif',
+                                    'bg-slate-50 text-slate-600 ring-slate-200' => !$sentimen || !in_array($sentimen, ['positif', 'negatif'], true),
+                                ])>
+                                    <i data-lucide="smile-plus" class="h-3 w-3"></i>
+                                    {{ $sentimen ? ucfirst($sentimen) : 'Sentimen belum tersedia' }}
+                                </span>
+
+                                @if ($item->photo_proof)
+                                    <span
+                                        class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700">
+                                        <i data-lucide="image" class="h-3 w-3"></i>
+                                        Ada foto bukti
+                                    </span>
+                                @endif
                             </div>
                         </div>
                         <div class="flex items-center gap-2" x-data="{
                             isDetailOpen: false,
                             isEditOpen: false,
                             content: @js($item->content),
+                            originalContent: @js($item->content),
+                            error: '',
                             photoUrl: @js($item->photo_proof ? asset('storage/' . $item->photo_proof) : null),
                             responsePhotoUrl: @js($item->response_photo ? asset('storage/' . $item->response_photo) : null),
                             newPhotoUrl: null,
@@ -45,16 +92,40 @@
                             },
                             openEditModal() {
                                 this.isEditOpen = true;
+                                this.content = this.originalContent;
+                                this.error = '';
                                 this.newPhotoUrl = null;
                                 this.fileName = '';
                             },
                             closeEditModal() {
                                 this.isEditOpen = false;
+                                this.content = this.originalContent;
+                                this.error = '';
                                 this.newPhotoUrl = null;
                                 this.fileName = '';
                                 const input = document.getElementById('edit-photo-{{ $item->id }}');
                                 if (input) {
                                     input.value = '';
+                                }
+                            },
+                            validate(event) {
+                                if (!this.content.trim()) {
+                                    event.preventDefault();
+                                    this.error = 'Saran wajib diisi.';
+                                    return;
+                                }
+
+                                if (this.content.trim() === this.originalContent.trim()) {
+                                    event.preventDefault();
+                                    this.closeEditModal();
+                                    return;
+                                }
+
+                                this.error = '';
+                            },
+                            clearError() {
+                                if (this.error) {
+                                    this.error = '';
                                 }
                             },
                             preview(event) {
@@ -257,15 +328,20 @@
                                     </div>
 
                                     <form method="POST" action="{{ route('user.saran.update', $item->id) }}"
-                                        class="mt-4 space-y-4" enctype="multipart/form-data">
+                                        class="mt-4 space-y-4" enctype="multipart/form-data" novalidate
+                                        @submit="validate($event)">
                                         @csrf
                                         @method('PUT')
                                         <div>
                                             <label for="edit-saran-{{ $item->id }}"
                                                 class="text-sm font-medium text-slate-700">Isi saran</label>
-                                            <textarea id="edit-saran-{{ $item->id }}" name="saran" rows="4" x-model="content"
-                                                class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                                                required></textarea>
+                                            <textarea id="edit-saran-{{ $item->id }}" name="saran" rows="4"
+                                                x-model="content" @input="clearError()"
+                                                :class="error
+                                                    ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                                                    : 'border-slate-200 focus:border-slate-300 focus:ring-slate-200'"
+                                                class="mt-2 w-full rounded-xl border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"></textarea>
+                                            <p x-show="error" x-cloak x-text="error" class="mt-1 text-xs text-red-600"></p>
                                         </div>
 
                                         <div class="space-y-2">
@@ -349,15 +425,17 @@
         <div class="sticky bottom-6">
             <div class="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
                 <form method="POST" action="{{ route('user.saran.store') }}" class="space-y-3"
-                    enctype="multipart/form-data" x-data="saranForm()">
+                    enctype="multipart/form-data" x-data="saranForm(@js($errors->first('saran')))" novalidate
+                    @submit="validate($event)">
                     @csrf
                     <label for="saran" class="text-sm font-medium text-slate-700">Kirim saran baru</label>
-                    <textarea id="saran" name="saran" rows="4"
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                        placeholder="Autorize textarea..." required>{{ old('saran') }}</textarea>
-                    @error('saran')
-                        <p class="text-xs text-red-600">{{ $message }}</p>
-                    @enderror
+                    <textarea id="saran" name="saran" rows="4" x-model="saran" @input="clearError()"
+                        :class="error
+                            ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                            : 'border-slate-200 focus:border-slate-300 focus:ring-slate-200'"
+                        class="w-full rounded-xl border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                        placeholder="Masukkan saran Anda..."></textarea>
+                    <p x-show="error" x-cloak x-text="error" class="text-xs text-red-600"></p>
 
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3">
@@ -374,7 +452,7 @@
                         </div>
                         <button type="submit"
                             class="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
-                            Submit
+                            Kirim
                         </button>
                     </div>
 
@@ -407,11 +485,26 @@
         </div>
     </div>
     <script>
-        function saranForm() {
+        function saranForm(initialError = '') {
             return {
+                saran: @js(old('saran', '')),
+                error: initialError || '',
                 previewUrl: null,
                 fileName: '',
                 isReading: false,
+                validate(event) {
+                    if (!this.saran.trim()) {
+                        event.preventDefault();
+                        this.error = 'Saran wajib diisi.';
+                        return;
+                    }
+                    this.error = '';
+                },
+                clearError() {
+                    if (this.error) {
+                        this.error = '';
+                    }
+                },
                 preview(event) {
                     const file = event.target.files?.[0];
                     if (!file) {

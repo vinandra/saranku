@@ -32,7 +32,8 @@
 
                 <form x-ref="form" method="POST"
                     action="{{ $isLoggedIn ? route('user.saran.store') : route('guest.saran.store') }}"
-                    class="relative z-10 mt-6 space-y-4" enctype="multipart/form-data" @submit.prevent="handleSubmit()">
+                    class="relative z-10 mt-6 space-y-4" enctype="multipart/form-data" novalidate
+                    @submit.prevent="handleSubmit()">
                     @csrf
                     <div class="relative overflow-hidden rounded-2xl">
                         <div class="pointer-events-none absolute inset-0 rounded-2xl border border-[#CCDEFD] bg-[#CCDEFD]/25 bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.10)_0,rgba(15,76,146,0.10)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
@@ -41,12 +42,13 @@
                         <div class="relative z-10 p-4 sm:p-5">
                             <div class="flex items-start gap-3">
                                 <div class="flex-1 space-y-2">
-                                    <textarea name="saran" rows="7"
-                                        class="w-full rounded-xl border border-[#CCDEFD] bg-white px-3 py-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-[#0F4C92]/40 focus:outline-none focus:ring-2 focus:ring-[#CCDEFD]"
-                                        placeholder="Tulis saran Anda di sini..." required>{{ old('saran') }}</textarea>
-                                    @error('saran')
-                                        <p class="text-xs text-red-600">{{ $message }}</p>
-                                    @enderror
+                                    <textarea name="saran" rows="7" x-model="saran" @input="clearSaranError()"
+                                        :class="saranError
+                                            ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                                            : 'border-[#CCDEFD] focus:border-[#0F4C92]/40 focus:ring-[#CCDEFD]'"
+                                        class="w-full rounded-xl border bg-white px-3 py-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                                        placeholder="Tulis saran Anda di sini..."></textarea>
+                                    <p x-show="saranError" x-cloak x-text="saranError" class="text-xs text-red-600"></p>
                                 </div>
                             </div>
                         </div>
@@ -120,6 +122,8 @@
         function guestSaranForm() {
             return {
                 isLoggedIn: @json($isLoggedIn),
+                saran: @js(old('saran', '')),
+                saranError: @js($errors->first('saran')),
                 previewUrl: null,
                 fileName: '',
                 isReading: false,
@@ -156,6 +160,12 @@
                     return '';
                 },
 
+                clearSaranError() {
+                    if (this.saranError) {
+                        this.saranError = '';
+                    }
+                },
+
                 preview(event) {
                     const file = event.target.files?.[0];
                     if (!file) {
@@ -185,13 +195,20 @@
                 },
 
                 handleSubmit() {
+                    if (!this.saran.trim()) {
+                        this.saranError = 'Saran wajib diisi.';
+                        return;
+                    }
+
+                    this.saranError = '';
+
                     if (this.isLoggedIn) {
                         this.isSubmitting = true;
                         this.$refs.form.submit();
                         return;
                     }
 
-                    this.saranText = this.$refs.form.querySelector('[name=saran]')?.value ?? '';
+                    this.saranText = this.saran;
                     this.confirmOpen = true;
                     this.modalStep = 'warning';
                     this.$nextTick(() => window.renderLucide?.());
@@ -282,7 +299,7 @@
                         return;
                     }
 
-                    this.saranText = this.$refs.form.querySelector('[name=saran]')?.value ?? '';
+                    this.saranText = this.saran;
 
                     const photoInput = this.$refs.form.querySelector('[name=photo]');
                     const loginPhotoInput = this.$refs.loginPhotoInput;
@@ -297,6 +314,7 @@
 
                 init() {
                     @if ($errors->has('login') && old('saran'))
+                        this.saran = @json(old('saran'));
                         this.saranText = @json(old('saran'));
                         this.confirmOpen = true;
                         this.modalStep = 'login';

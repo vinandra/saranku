@@ -28,7 +28,7 @@
                 href="{{ route('admin.daftarSaran.index') }}">
                 <i data-lucide="ListChecks"
                     class="h-4 w-4 {{ request()->is('admin/daftarSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
-                Daftar Saran
+                Kelola Saran
             </a>
             <x-dashboard.sidebar-dropdown icon="users" label="Manajemen Pegawai" :default-open="true"
                 :active="request()->is('admin/akunManajemen*')">
@@ -54,7 +54,7 @@
                 href="{{ route('staff.kelolaSaran.index') }}">
                 <i data-lucide="ListChecks"
                     class="h-4 w-4 {{ request()->is('staff/kelolaSaran*') ? 'text-white' : 'text-slate-500' }}"></i>
-                Daftar Saran
+                Kelola Saran
             </a>
         </nav>
     @endif

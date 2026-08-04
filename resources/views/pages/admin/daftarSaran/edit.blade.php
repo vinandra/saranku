@@ -168,7 +168,20 @@
 
             <div class="space-y-4">
                 <form method="POST" action="{{ route('admin.daftarSaran.update', $daftarSaran) }}"
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                    x-data="{
+                        original: @js((string) ($daftarSaran->departemen_id ?? '')),
+                        selected: @js((string) ($daftarSaran->departemen_id ?? '')),
+                    }"
+                    @submit="
+                        if (selected === original) {
+                            $event.preventDefault();
+                            return;
+                        }
+                        if (!confirm('Lakukan perubahan departemen?')) {
+                            $event.preventDefault();
+                        }
+                    ">
                     @csrf
                     @method('PUT')
 
@@ -181,7 +194,7 @@
                         <label for="departemen_id" class="text-xs font-medium uppercase tracking-wide text-slate-500">
                             Departemen
                         </label>
-                        <select id="departemen_id" name="departemen_id"
+                        <select id="departemen_id" name="departemen_id" x-model="selected"
                             class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200">
                             @foreach ($departemen as $dept)
                                 <option value="{{ $dept->id }}" @selected($daftarSaran->departemen_id === $dept->id)>
@@ -200,7 +213,8 @@
                     </div>
 
                     <button type="submit"
-                        class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+                        class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                        :disabled="selected === original">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         Simpan Perubahan
                     </button>

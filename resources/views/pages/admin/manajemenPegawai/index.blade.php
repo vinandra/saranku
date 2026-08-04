@@ -108,8 +108,12 @@
                                     {{ $item->departemen?->nama ?? '-' }}
                                 </td>
                                 <td class="px-4 py-3">
-                                    <div x-data="{ open: false, departemenId: @js((string) ($item->departemen_id ?? '')) }">
-                                        <button type="button" @click="open = true"
+                                    <div x-data="{
+                                        open: false,
+                                        originalDepartemenId: @js((string) ($item->departemen_id ?? '')),
+                                        departemenId: @js((string) ($item->departemen_id ?? '')),
+                                    }">
+                                        <button type="button" @click="open = true; departemenId = originalDepartemenId"
                                             class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100">
                                             <i data-lucide="pencil" class="h-4 w-4"></i>
                                         </button>
@@ -135,7 +139,17 @@
 
                                                 <form method="POST"
                                                     action="{{ route('admin.manajemenPegawai.update', $item) }}"
-                                                    class="mt-5 space-y-4">
+                                                    class="mt-5 space-y-4"
+                                                    @submit="
+                                                        if (departemenId === originalDepartemenId) {
+                                                            $event.preventDefault();
+                                                            open = false;
+                                                            return;
+                                                        }
+                                                        if (!confirm('Lakukan perubahan departemen?')) {
+                                                            $event.preventDefault();
+                                                        }
+                                                    ">
                                                     @csrf
                                                     @method('PUT')
                                                     @if ($search)
@@ -192,7 +206,9 @@
                                                             Batal
                                                         </button>
                                                         <button type="submit"
-                                                            class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+                                                            class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                                                            :disabled="departemenId === originalDepartemenId"
+                                                            :class="departemenId === originalDepartemenId ? 'cursor-not-allowed opacity-50' : ''">
                                                             Simpan
                                                         </button>
                                                     </div>

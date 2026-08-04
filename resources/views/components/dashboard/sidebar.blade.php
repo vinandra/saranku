@@ -16,7 +16,7 @@
             <x-sidebar-link href="{{ route('admin.dashboard') }}" icon="layout-dashboard"
                 active="{{ request()->is('admin/dashboard') }}">Dashboard</x-sidebar-link>
             <x-sidebar-link href="{{ route('admin.daftarSaran.index') }}" icon="ListChecks"
-                active="{{ request()->is('admin/daftarSaran*') }}">Daftar Saran</x-sidebar-link>
+                active="{{ request()->is('admin/daftarSaran*') }}">Kelola Saran</x-sidebar-link>
             <x-dashboard.sidebar-dropdown icon="users" label="Manajemen Akun" :default-open="true" :active="request()->is('admin/akunManajemen*')">
                 <x-dashboard.sidebar-sublink href="{{ route('admin.manajemenPegawai.index') }}" :active="request()->is('admin/akunManajemen/akun*')">
                     Akun Pegawai
@@ -33,7 +33,7 @@
             <x-sidebar-link href="{{ route('staff.dashboard') }}" icon="layout-dashboard"
                 active="{{ request()->is('staff/dashboard') }}">Dashboard</x-sidebar-link>
             <x-sidebar-link href="{{ route('staff.kelolaSaran.index') }}" icon="ListChecks"
-                active="{{ request()->is('staff/kelolaSaran*') }}">Daftar Saran</x-sidebar-link>
+                active="{{ request()->is('staff/kelolaSaran*') }}">Kelola Saran</x-sidebar-link>
         </nav>
     @endif
 

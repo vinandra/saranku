@@ -49,7 +49,6 @@ Route::middleware(['auth', 'role:Role::ROLE_STAFF'])
     ->group(function () {
         Route::get('/dashboard', [OverviewController::class, 'staff'])->name('dashboard');
         Route::get('kelolaSaran', [KelolaSaranController::class, 'index'])->name('kelolaSaran.index');
-        Route::get('kelolaSaran/{saran}/edit', [KelolaSaranController::class, 'edit'])->name('kelolaSaran.edit');
         Route::put('kelolaSaran/{saran}/departemen', [KelolaSaranController::class, 'updateDepartemen'])->name('kelolaSaran.updateDepartemen');
         Route::get('kelolaSaran/{saran}', [KelolaSaranController::class, 'show'])->name('kelolaSaran.show');
         Route::put('kelolaSaran/{saran}', [KelolaSaranController::class, 'update'])->name('kelolaSaran.update');

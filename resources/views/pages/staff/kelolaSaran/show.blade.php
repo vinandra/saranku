@@ -161,8 +161,14 @@
                     </p>
 
                     <form method="POST" action="{{ route('staff.kelolaSaran.update', $saran) }}"
-                        class="mt-4 space-y-4" enctype="multipart/form-data"
-                        x-data="responseForm(@js($saran->response_photo ? asset('storage/' . $saran->response_photo) : null))">
+                        class="mt-4 space-y-4" enctype="multipart/form-data" novalidate
+                        x-data="responseForm({
+                            initialUrl: @js($saran->response_photo ? asset('storage/' . $saran->response_photo) : null),
+                            responseText: @js(old('response_text', $saran->response_text ?? '')),
+                            originalText: @js($saran->response_text ?? ''),
+                            initialError: @js($errors->first('response_text')),
+                        })"
+                        @submit="validate($event)">
                         @csrf
                         @method('PUT')
 
@@ -197,11 +203,13 @@
                         <div>
                             <label for="response_text" class="text-sm font-medium text-slate-700">Teks Tanggapan</label>
                             <textarea id="response_text" name="response_text" rows="4"
-                                class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-200"
-                                placeholder="Tulis tanggapan Anda kepada mahasiswa..." maxlength="5000">{{ old('response_text', $saran->response_text) }}</textarea>
-                            @error('response_text')
-                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                            @enderror
+                                x-model="responseText" @input="clearError()"
+                                :class="error
+                                    ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                                    : 'border-slate-200 focus:border-slate-300 focus:ring-slate-200'"
+                                class="mt-1.5 w-full rounded-xl border px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2"
+                                placeholder="Tulis tanggapan Anda kepada mahasiswa..." maxlength="5000"></textarea>
+                            <p x-show="error" x-cloak x-text="error" class="mt-1 text-xs text-red-600"></p>
                         </div>
 
                         <div class="space-y-2">
@@ -269,11 +277,38 @@
     </div>
 
     <script>
-        function responseForm(initialUrl = null) {
+        function responseForm({
+            initialUrl = null,
+            responseText = '',
+            originalText = '',
+            initialError = '',
+        } = {}) {
             return {
                 previewUrl: initialUrl,
                 fileName: '',
                 isReading: false,
+                responseText,
+                originalText,
+                error: initialError || '',
+                validate(event) {
+                    if (!this.responseText.trim()) {
+                        event.preventDefault();
+                        this.error = 'Tanggapan wajib diisi.';
+                        return;
+                    }
+
+                    if (this.responseText.trim() === this.originalText.trim()) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    this.error = '';
+                },
+                clearError() {
+                    if (this.error) {
+                        this.error = '';
+                    }
+                },
                 preview(event) {
                     const file = event.target.files?.[0];
                     if (!file) {

@@ -34,7 +34,9 @@ class KelolaSaranController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('pages.staff.kelolaSaran.index', compact('saran', 'statusFilter'));
+        $departemen = Departemen::query()->orderBy('id')->get();
+
+        return view('pages.staff.kelolaSaran.index', compact('saran', 'statusFilter', 'departemen'));
     }
 
     public function show(Saran $saran)
@@ -55,27 +57,6 @@ class KelolaSaranController extends Controller
         }
 
         return view('pages.staff.kelolaSaran.show', compact('saran'));
-    }
-
-    public function edit(Saran $saran)
-    {
-        $user = Auth::user();
-
-        if (! $user || ! $user->pegawai || $user->pegawai->jenis_pegawai !== 'staff') {
-            abort(403, 'Hanya staff yang dapat mengakses halaman ini.');
-        }
-
-        $pegawaiDepartemenId = $user->pegawai->departemen_id;
-
-        if (! is_null($saran->departemen_id) && $saran->departemen_id !== $pegawaiDepartemenId) {
-            abort(403, 'Anda tidak berhak mengelola saran dari departemen lain.');
-        }
-
-        $saran->load(['user', 'departemen', 'klasifikasiTerbaru']);
-
-        $departemen = Departemen::query()->orderBy('id')->get();
-
-        return view('pages.staff.kelolaSaran.edit', compact('saran', 'departemen'));
     }
 
     public function updateDepartemen(Request $request, Saran $saran)
@@ -115,7 +96,7 @@ class KelolaSaranController extends Controller
 
         return redirect()
             ->route('staff.kelolaSaran.index')
-            ->with('success', 'Departemen saran berhasil diperbarui.');
+            ->with('success', 'Saran berhasil dipindahkan.');
     }
 
     public function update(Request $request, Saran $saran)
