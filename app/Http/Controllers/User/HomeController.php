@@ -21,10 +21,53 @@ class HomeController extends Controller
         if (Auth::check()) {
             return back();
         }
-        
+
         return view('pages.home', [
             'isLoggedIn' => Auth::check(),
+            'previewSaran' => $this->getPreviewSaran(),
         ]);
+    }
+
+    /**
+     * Ambil hingga 5 saran acak (non-anonim) untuk preview di beranda.
+     */
+    private function getPreviewSaran(): array
+    {
+        return Saran::query()
+            ->with(['user.mahasiswa', 'user.pegawai'])
+            ->where('user_id', '!=', self::ANONYMOUS_USER_ID)
+            ->whereNotNull('user_id')
+            ->whereHas('user', function ($query) {
+                $query->where(function ($builder) {
+                    $builder->whereHas('mahasiswa')
+                        ->orWhereHas('pegawai');
+                });
+            })
+            ->inRandomOrder()
+            ->take(5)
+            ->get()
+            ->map(function (Saran $saran) {
+                $isMahasiswa = $saran->user?->mahasiswa !== null;
+
+                return [
+                    'title' => $isMahasiswa ? 'Mahasiswa' : 'Pegawai',
+                    'content' => $this->truncateWords($saran->content),
+                    'initial' => $isMahasiswa ? 'M' : 'P',
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    private function truncateWords(string $text, int $limit = 35): string
+    {
+        $words = preg_split('/\s+/u', trim(strip_tags($text)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        if (count($words) <= $limit) {
+            return implode(' ', $words);
+        }
+
+        return implode(' ', array_slice($words, 0, $limit)).'...';
     }
 
     public function storeGuest(Request $request)
