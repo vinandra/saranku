@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\OverviewController;
 use App\Models\Klasifikasi;
 use App\Models\Role;
 use App\Models\Saran;
@@ -22,9 +23,14 @@ class HomeController extends Controller
             return back();
         }
 
+        $overview = app(OverviewController::class)->getPublicOverviewData();
+
         return view('pages.home', [
             'isLoggedIn' => Auth::check(),
             'previewSaran' => $this->getPreviewSaran(),
+            'stats' => $overview['stats'],
+            'chartLabels' => $overview['chartLabels'],
+            'chartValues' => $overview['chartValues'],
         ]);
     }
 

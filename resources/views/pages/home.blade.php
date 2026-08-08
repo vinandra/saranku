@@ -1,6 +1,6 @@
 <x-layouts.home>
-    <main class="relative mx-auto flex w-full max-w-6xl justify-center px-4 py-16">
-        <div class="relative w-full max-w-2xl">
+    <main class="relative mx-auto w-full max-w-6xl px-4 py-12 sm:py-16">
+        <div class="mx-auto w-full max-w-2xl">
             @if (session('success'))
                 <div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                     {{ session('success') }}
@@ -22,7 +22,7 @@
                             Universitas Dian Nuswantoro
                         </span>
                         <h1 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                            Saran dan Masukan untuk UDINUS
+                            Ceritakan apa yang kamu rasakan
                         </h1>
                         <p class="text-sm text-slate-500">
                             Sampaikan saran dan masukan untuk UDINUS secara mudah, aman, dan terjamin kerahasiaannya.
@@ -35,6 +35,7 @@
                         class="relative z-10 mt-6 space-y-4" enctype="multipart/form-data" novalidate
                         @submit.prevent="handleSubmit()">
                         @csrf
+
                         <div class="relative overflow-hidden rounded-2xl">
                             <div class="pointer-events-none absolute inset-0 rounded-2xl border border-[#CCDEFD] bg-[#CCDEFD]/25 bg-[image:repeating-linear-gradient(315deg,rgba(15,76,146,0.10)_0,rgba(15,76,146,0.10)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px]"
                                 aria-hidden="true"></div>
@@ -42,12 +43,13 @@
                             <div class="relative z-10 p-4 sm:p-5">
                                 <div class="flex items-start gap-3">
                                     <div class="flex-1 space-y-2">
-                                        <textarea name="saran" rows="7" x-model="saran" @input="clearSaranError()"
+                                        <textarea name="saran" rows="7" x-model="saran"
+                                            @input="clearSaranError()"
                                             :class="saranError
                                                 ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
                                                 : 'border-[#CCDEFD] focus:border-[#0F4C92]/40 focus:ring-[#CCDEFD]'"
                                             class="w-full rounded-xl border bg-white px-3 py-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:outline-none focus:ring-2"
-                                            placeholder="Tulis saran, kritik, atau pengalamanmu tentang fasilitas, layanan akademik, sistem, dan hal lainnya."></textarea>
+                                            placeholder="Bisa tentang fasilitas, layanan akademik, dosen, sistem, atau apa pun. Tulis sejujurnya — nama kamu tidak akan pernah tersimpan."></textarea>
                                         <p x-show="saranError" x-cloak x-text="saranError" class="text-xs text-red-600"></p>
                                     </div>
                                 </div>
@@ -101,11 +103,11 @@
 
                         <div class="flex justify-end">
                             <button type="submit"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#CCDEFD] bg-white px-4 py-2 text-sm font-semibold text-[#0F4C92] shadow-sm hover:bg-[#CCDEFD]/50"
+                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#0F4C92] bg-[#0F4C92] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0c3d75]"
                                 :disabled="isSubmitting">
-                                <span x-show="!isSubmitting">Kirim saran</span>
+                                <i data-lucide="shield-check" class="h-4 w-4"></i>
+                                <span x-show="!isSubmitting">Kirim dengan Aman</span>
                                 <span x-show="isSubmitting" x-cloak>Mengirim...</span>
-                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
                             </button>
                         </div>
                     </form>
@@ -161,6 +163,49 @@
                 @endif
             </div>
         </div>
+
+        {{-- Ringkasan publik: grafik saran per departemen --}}
+        <section class="mx-auto mt-12 w-full max-w-4xl sm:mt-16">
+            <div class="mb-6 text-center">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F4C92]/70">Transparansi</p>
+                <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+                    Saran yang sudah kami terima
+                </h2>
+                <p class="mt-2 text-sm text-slate-500">
+                    Ringkasan distribusi saran berdasarkan unit terkait — tanpa menampilkan identitas pengirim.
+                </p>
+            </div>
+
+            <div class="mb-5 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-[#CCDEFD] bg-white px-4 py-4 text-center shadow-sm shadow-[#0F4C92]/5">
+                    <p class="text-xs font-medium text-slate-500">Total saran</p>
+                    <p class="mt-1 text-2xl font-semibold text-slate-900">{{ number_format($stats['total'] ?? 0) }}</p>
+                </div>
+                <div class="rounded-2xl border border-[#CCDEFD] bg-white px-4 py-4 text-center shadow-sm shadow-[#0F4C92]/5">
+                    <p class="text-xs font-medium text-slate-500">Sedang diproses</p>
+                    <p class="mt-1 text-2xl font-semibold text-amber-500">{{ number_format($stats['processing'] ?? 0) }}</p>
+                </div>
+                <div class="rounded-2xl border border-[#CCDEFD] bg-white px-4 py-4 text-center shadow-sm shadow-[#0F4C92]/5">
+                    <p class="text-xs font-medium text-slate-500">Selesai ditindaklanjuti</p>
+                    <p class="mt-1 text-2xl font-semibold text-emerald-600">{{ number_format($stats['completed'] ?? 0) }}</p>
+                </div>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl border border-[#CCDEFD] bg-white p-5 shadow-sm shadow-[#0F4C92]/5 sm:p-6">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <p class="text-base font-semibold text-slate-900">Grafik saran per departemen</p>
+                        <p class="text-sm text-slate-500">Jumlah saran yang masuk ke masing-masing unit</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-slate-400">
+                        <i data-lucide="chart-column" class="h-4 w-4"></i>
+                    </span>
+                </div>
+                <div class="mt-6 h-64 sm:h-72">
+                    <canvas id="homeDepartemenChart"></canvas>
+                </div>
+            </div>
+        </section>
     </main>
 
     <x-homeModal />
@@ -168,6 +213,7 @@
     <div x-show="isSubmitting" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40">
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
     <script>
         function guestSaranForm() {
             return {
@@ -417,6 +463,55 @@
                 },
             };
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('homeDepartemenChart');
+            if (!canvas || typeof Chart === 'undefined') {
+                return;
+            }
+
+            const labels = @json($chartLabels ?? []);
+            const values = @json($chartValues ?? []);
+
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Jumlah Saran',
+                        data: values,
+                        backgroundColor: '#0F4C92',
+                        borderRadius: 6,
+                        maxBarThickness: 48,
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0,
+                            },
+                            grid: {
+                                color: '#f1f5f9',
+                            },
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                            },
+                        },
+                    },
+                },
+            });
+        });
     </script>
     <script>
         document.addEventListener('alpine:initialized', () => {

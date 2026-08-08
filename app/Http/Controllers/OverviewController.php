@@ -32,7 +32,10 @@ class OverviewController extends Controller
         return view($view, $this->getOverviewData());
     }
 
-    private function getOverviewData(): array
+    /**
+     * Data ringkasan yang aman ditampilkan di beranda publik.
+     */
+    public function getPublicOverviewData(): array
     {
         return [
             'stats' => [
@@ -43,8 +46,14 @@ class OverviewController extends Controller
             ],
             'chartLabels' => $this->getDepartemenChartLabels(),
             'chartValues' => $this->getDepartemenChartValues(),
-            'recentSaran' => $this->getRecentSaran(),
         ];
+    }
+
+    private function getOverviewData(): array
+    {
+        return array_merge($this->getPublicOverviewData(), [
+            'recentSaran' => $this->getRecentSaran(),
+        ]);
     }
 
     private function getDepartemenChartLabels(): array
